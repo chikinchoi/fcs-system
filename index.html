@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FCS system — SDC data flow</title>
-<link rel="stylesheet" href="styles.css?v=20261126j">
+<link rel="stylesheet" href="styles.css?v=20261224i">
 </head>
 <body class="mod-sdc">
 <header class="top">
@@ -38,33 +38,79 @@
   <nav class="side" aria-label="Modules">
     <p class="side-label">Data flow</p>
     <button type="button" class="mod on" data-module="sdc">SDC creation</button>
+    <button type="button" class="mod" data-module="payha-charging">PayHA creation</button>
+    <p class="side-label">API</p>
+    <button type="button" class="mod" data-module="medd-wss-overview">MEDD Generic WSS — Overview</button>
+    <button type="button" class="mod sub" data-module="medd-wss-api">PMS APIs</button>
+    <button type="button" class="mod sub" data-module="medd-wss-medd">MEDD APIs</button>
     <p class="side-label">Rules</p>
     <button type="button" class="mod" data-module="receipt-moe">Receipt type — MOE</button>
     <button type="button" class="mod" data-module="receipt-sfi">Receipt type — SFI</button>
+    <button type="button" class="mod" data-module="receipt-status">Receipt status</button>
     <button type="button" class="mod" data-module="charge">OPAS pay flag</button>
-    <button type="button" class="mod" data-module="dhp-flow">DHP flows</button>
-    <p class="side-label">Production health</p>
-    <button type="button" class="mod" data-module="health">MOE and receipts</button>
+    <button type="button" class="mod" data-module="attn-appt">Attendance and appointment</button>
+    <button type="button" class="mod" data-module="attn-appt-flow">Attendance &amp; appointment (visual)</button>
+    <p class="side-label sub">DHP</p>
+    <button type="button" class="mod sub" data-module="dhp-flow">DHP flows</button>
+    <p class="side-label sub">ASC</p>
+    <button type="button" class="mod sub" data-module="kiosk-asc">Kiosk ASC</button>
+    <button type="button" class="mod sub" data-module="payha-asc">PayHA ASC</button>
+    <p class="side-label">Health check</p>
+    <button type="button" class="mod" data-module="incident">Production incident</button>
+    <button type="button" class="mod sub" data-module="incident-noise">Noise list</button>
+    <button type="button" class="mod" data-module="health">MOE and receipts (prod)</button>
+    <button type="button" class="mod" data-module="dayend-health-prod">Day-end (prod)</button>
+    <button type="button" class="mod" data-module="dayend-health">Day-end (non-prod)</button>
     <button type="button" class="mod" data-module="path">CMS path healthness</button>
+    <button type="button" class="mod" data-module="payha-path">PayHa path healthness</button>
+    <button type="button" class="mod" data-module="f6-health">F6 healthness</button>
+    <button type="button" class="mod" data-module="email-support">FCS email support</button>
     <p class="side-label">DHP OPAS rollout</p>
-    <button type="button" class="mod" data-module="dhp-flow">DHP flows</button>
     <button type="button" class="mod" data-module="dhp">DHP before and after</button>
+    <button type="button" class="mod" data-module="dhp-medd">MEDD DHP rollout</button>
     <button type="button" class="mod" data-module="day">Day counts</button>
+    <p class="side-label">Addresses</p>
+    <button type="button" class="mod" data-module="urls">FCS URLs</button>
     <p class="side-label">Login</p>
     <button type="button" class="mod" data-module="mam">MAM</button>
     <button type="button" class="mod" data-module="station">Station row</button>
-    <p class="side-label">After deploy</p>
-    <button type="button" class="mod" data-module="reg-generic">FCS Generic</button>
-    <button type="button" class="mod" data-module="reg-payha">PayHA</button>
-    <button type="button" class="mod" data-module="reg-kiosk">Kiosk</button>
-    <button type="button" class="mod" data-module="reg-frontend">Frontend</button>
-    <button type="button" class="mod" data-module="log">Request log</button>
-    <p class="side-label">Non production</p>
+    <p class="side-label">Backend script</p>
     <button type="button" class="mod" data-module="dayend">Day-end</button>
-    <button type="button" class="mod" data-module="other">Other system</button>
+    <button type="button" class="mod" data-module="f6">F6</button>
+    <button type="button" class="mod" data-module="f7">F7</button>
+    <p class="side-label">Deployment</p>
+    <button type="button" class="mod" data-module="deploy">Deployment command</button>
+    <button type="button" class="mod" data-module="switchover">Switchover</button>
     <p class="side-label">Tools</p>
-    <button type="button" class="mod" data-module="scripts">Self script</button>
+    <p class="side-label sub">Self script</p>
+    <button type="button" class="mod sub" data-module="script-magic">Magic word</button>
+    <button type="button" class="mod sub" data-module="script-log">Pull all application log</button>
+    <button type="button" class="mod sub" data-module="script-dayend">Pull dayend log/scripts</button>
+    <button type="button" class="mod sub" data-module="script-db">Pull database schema/sp/data</button>
+    <button type="button" class="mod sub" data-module="script-page">FCS-system page</button>
+    <button type="button" class="mod sub" data-module="script-png">Backup receipt png</button>
+    <button type="button" class="mod sub" data-module="script-ear">Backup production ear</button>
+    <button type="button" class="mod sub" data-module="script-encrypt">Password encryption (dayend)</button>
+    <button type="button" class="mod" data-module="other">Other system info</button>
     <button type="button" class="mod" data-module="prodcr">Prod vs CR</button>
+    <p class="side-label">Regression test</p>
+    <button type="button" class="mod" data-module="regression-test">Regression test</button>
+    <p class="side-label">Pager</p>
+    <button type="button" class="mod" data-module="workflow-restart">Workflow restart</button>
+    <p class="side-label">PBRC</p>
+    <button type="button" class="mod" data-module="pbrc-pre">Pre-requisite</button>
+    <button type="button" class="mod sub" data-module="script-pbrc">Scripts</button>
+    <button type="button" class="mod" data-module="pbrc-stop">Stop Services</button>
+    <button type="button" class="mod" data-module="pbrc-deploy">Deploy Changes</button>
+    <button type="button" class="mod" data-module="pbrc-resume">Resume Services</button>
+    <div class="side-dim">
+      <p class="side-label">After deploy</p>
+      <button type="button" class="mod" data-module="reg-generic">FCS Generic</button>
+      <button type="button" class="mod" data-module="reg-payha">PayHA</button>
+      <button type="button" class="mod" data-module="reg-kiosk">Kiosk</button>
+      <button type="button" class="mod" data-module="reg-frontend">Frontend</button>
+      <button type="button" class="mod" data-module="log">Request log</button>
+    </div>
   </nav>
   <div class="work">
     <section class="canvas" id="view-sdc" aria-label="SDC flow">
@@ -89,40 +135,98 @@
         <div id="side-flow" class="side-flow"></div>
       </div>
     </section>
-    <section class="canvas hidden" id="view-health" aria-label="Production health"></section>
+    <section class="canvas hidden" id="view-incident" aria-label="Production incident"></section>
+    <section class="canvas hidden" id="view-incident-noise" aria-label="Noise list"></section>
+    <section class="canvas hidden" id="view-email-support" aria-label="FCS email support"></section>
+    <section class="canvas hidden" id="view-health" aria-label="MOE and receipts (prod)"></section>
     <section class="canvas hidden" id="view-path" aria-label="CMS path healthness"></section>
+    <section class="canvas hidden" id="view-payha-path" aria-label="PayHa path healthness"></section>
+    <section class="canvas hidden" id="view-f6-health" aria-label="F6 healthness"></section>
     <section class="canvas hidden" id="view-day" aria-label="Day counts"></section>
     <section class="canvas hidden" id="view-dhp" aria-label="DHP before and after"></section>
+    <section class="canvas hidden" id="view-dhp-medd" aria-label="MEDD DHP rollout"></section>
     <section class="canvas hidden" id="view-dhp-flow" aria-label="DHP flows"></section>
+    <section class="canvas hidden" id="view-urls" aria-label="FCS URLs"></section>
     <section class="canvas hidden" id="view-mam" aria-label="MAM login"></section>
     <section class="canvas hidden" id="view-station" aria-label="Station row"></section>
     <section class="canvas hidden" id="view-receipt-moe" aria-label="Receipt type — MOE"></section>
     <section class="canvas hidden" id="view-receipt-sfi" aria-label="Receipt type — SFI"></section>
+    <section class="canvas hidden" id="view-receipt-status" aria-label="Receipt status"></section>
     <section class="canvas hidden" id="view-charge" aria-label="OPAS pay flag"></section>
+    <section class="canvas hidden" id="view-attn-appt" aria-label="Attendance and appointment"></section>
+    <section class="canvas hidden" id="view-attn-appt-flow" aria-label="Attendance and appointment (visual)"></section>
+    <section class="canvas hidden" id="view-kiosk-asc" aria-label="Kiosk ASC"></section>
+    <section class="canvas hidden" id="view-payha-asc" aria-label="PayHA ASC"></section>
+    <section class="canvas hidden" id="view-f6" aria-label="F6"></section>
+    <section class="canvas hidden" id="view-f7" aria-label="F7"></section>
+    <section class="canvas hidden" id="view-payha-charging" aria-label="PayHA creation"></section>
+    <section class="canvas hidden" id="view-medd-wss-overview" aria-label="fcs-medd-generic-wss API overview"></section>
+    <section class="canvas hidden" id="view-medd-wss-api" aria-label="fcs-medd-generic-wss PMS APIs"></section>
+    <section class="canvas hidden" id="view-medd-wss-medd" aria-label="fcs-medd-generic-wss MEDD APIs"></section>
     <section class="canvas hidden" id="view-regression" aria-label="Regression"></section>
+    <section class="canvas hidden" id="view-regression-test" aria-label="Regression test"></section>
     <section class="canvas hidden" id="view-log" aria-label="Request log"></section>
-    <section class="canvas hidden" id="view-dayend" aria-label="Day-end non production"></section>
-    <section class="canvas hidden" id="view-scripts" aria-label="Self script"></section>
-    <section class="canvas hidden" id="view-other" aria-label="Other system"></section>
+    <section class="canvas hidden" id="view-dayend" aria-label="Day-end rules"></section>
+    <section class="canvas hidden" id="view-dayend-health" aria-label="Day-end (non-prod)"></section>
+    <section class="canvas hidden" id="view-dayend-health-prod" aria-label="Day-end (prod)"></section>
+    <section class="canvas hidden" id="view-script-magic" aria-label="Magic word"></section>
+    <section class="canvas hidden" id="view-script-log" aria-label="Pull all application log"></section>
+    <section class="canvas hidden" id="view-script-dayend" aria-label="Pull dayend log/scripts"></section>
+    <section class="canvas hidden" id="view-script-db" aria-label="Pull database schema/sp/data"></section>
+    <section class="canvas hidden" id="view-script-page" aria-label="FCS-system page"></section>
+    <section class="canvas hidden" id="view-script-png" aria-label="Backup receipt png"></section>
+    <section class="canvas hidden" id="view-script-ear" aria-label="Backup production ear"></section>
+    <section class="canvas hidden" id="view-script-encrypt" aria-label="Password encryption (dayend)"></section>
+    <section class="canvas hidden" id="view-script-pbrc" aria-label="PBRC maintenance scripts"></section>
+    <section class="canvas hidden" id="view-workflow-restart" aria-label="Workflow restart"></section>
+    <section class="canvas hidden" id="view-pbrc-pre" aria-label="PBRC pre-requisite"></section>
+    <section class="canvas hidden" id="view-pbrc-stop" aria-label="PBRC stop"></section>
+    <section class="canvas hidden" id="view-pbrc-deploy" aria-label="PBRC deploy changes"></section>
+    <section class="canvas hidden" id="view-pbrc-resume" aria-label="PBRC resume"></section>
+    <section class="canvas hidden" id="view-deploy" aria-label="Deployment command"></section>
+    <section class="canvas hidden" id="view-switchover" aria-label="Switchover"></section>
+    <section class="canvas hidden" id="view-other" aria-label="Other system info"></section>
     <section class="canvas hidden" id="view-prodcr" aria-label="Prod vs CR">
       <iframe id="prodcr-frame" title="Prod vs CR"></iframe>
     </section>
     <aside class="detail" id="detail" aria-live="polite"></aside>
   </div>
 </div>
-<script src="health.js"></script>
-<script src="med-path.js?v=20261126j"></script>
-<script src="day-count.js"></script>
-<script src="dhp.js?v=20261126j"></script>
+<script src="health.js?v=20261203e"></script>
+<script src="med-path.js?v=20261203e"></script>
+<script src="payha-path.js?v=20261211b"></script>
+<script src="f6-health.js?v=20261211e"></script>
+<script src="day-count.js?v=20261203e"></script>
+<script src="dhp.js?v=20261203e"></script>
+<script src="dhp-medd.js?v=20261215a"></script>
 <script src="dhp-flow.js?v=20261126j"></script>
+<script src="urls.js?v=20261210b"></script>
 <script src="mam.js"></script>
 <script src="station.js?v=20261126i"></script>
 <script src="app.js?v=20261126j"></script>
 <script src="charge-rates-qeh.js"></script>
-<script src="rules.js?v=20261126j"></script>
+<script src="kiosk-asc.js?v=20261203d"></script>
+<script src="payha-asc.js?v=20261203d"></script>
+<script src="payha-charging.js?v=20261209k"></script>
+<script src="f6-flow.js?v=20261210a"></script>
+<script src="f7-flow.js?v=20261222c"></script>
+<script src="incident.js?v=20261210f"></script>
+<script src="rules.js?v=20261224a"></script>
+<script src="workflow-restart.js?v=20261223f"></script>
+<script src="attn-appt-flow.js?v=20261218a"></script>
+<script src="medd-wss-overview.js?v=20261218a"></script>
+<script src="medd-wss-api.js?v=20261218f"></script>
+<script src="medd-wss-medd.js?v=20261218a"></script>
+<script src="email-support.js?v=20261214e"></script>
 <script src="regression.js"></script>
-<script src="dayend-nonprod.js"></script>
-<script src="self-script.js"></script>
-<script src="other-system.js"></script>
+<script src="dayend-nonprod.js?v=20261209k"></script>
+<script src="self-script.js?v=20261210p"></script>
+<script src="regression-test.js?v=20261224i"></script>
+<script src="deploy.js?v=20261203f"></script>
+<script src="switchover.js?v=20261210b"></script>
+<script src="other-system.js?v=20261209a"></script>
+<script src="pbrc-proc.js?v=20261214a"></script>
+<script src="pbrc-notion.js?v=20261214a"></script>
+<script src="pbrc-maint.js?v=20261214e"></script>
 </body>
 </html>

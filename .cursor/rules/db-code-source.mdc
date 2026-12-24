@@ -7,9 +7,9 @@ alwaysApply: true
 
 When the task needs the current stored procedure, function, package, package body, trigger, or table schema, read the latest pull. Copies elsewhere in the repo can be older than the database.
 
-- SIT: `self-scripts/pull-db-code/out_sit/`
-- UAT: `self-scripts/pull-db-code/out_uat/`
-- Production: `self-scripts/pull-db-code/out_prod/`
+- SIT: `D:\FCS\self-scripts-output\pull-db-code\out_sit\`
+- UAT: `D:\FCS\self-scripts-output\pull-db-code\out_uat\`
+- Production: `D:\FCS\self-scripts-output\pull-db-code\out_prod\`
 
 Use SIT when the goal is SIT, a local change, or the environment is not named. Use UAT when the goal is UAT. Use production when the goal is production.
 

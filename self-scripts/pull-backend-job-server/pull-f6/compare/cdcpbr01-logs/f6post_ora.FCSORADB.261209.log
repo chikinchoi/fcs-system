@@ -1,0 +1,294 @@
+##
+## Process F6 for FCSORADB
+## Batch Date: 261209  Start Time Thu Dec 10 07:30:00  2026
+##
+### BATCHNO     818801   PROCESS TIME : Thu Dec 10 07:30:01  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818802   PROCESS TIME : Thu Dec 10 07:30:11  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818803   PROCESS TIME : Thu Dec 10 07:30:51  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818804   PROCESS TIME : Thu Dec 10 07:31:04  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818805   PROCESS TIME : Thu Dec 10 07:31:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818806   PROCESS TIME : Thu Dec 10 07:31:14  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818807   PROCESS TIME : Thu Dec 10 07:31:16  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818808   PROCESS TIME : Thu Dec 10 07:31:23  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818809   PROCESS TIME : Thu Dec 10 07:32:04  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818810   PROCESS TIME : Thu Dec 10 07:32:18  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818811   PROCESS TIME : Thu Dec 10 07:32:19  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818812   PROCESS TIME : Thu Dec 10 07:32:23  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818813   PROCESS TIME : Thu Dec 10 07:32:26  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818814   PROCESS TIME : Thu Dec 10 07:32:31  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818815   PROCESS TIME : Thu Dec 10 07:32:33  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818816   PROCESS TIME : Thu Dec 10 07:32:37  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818817   PROCESS TIME : Thu Dec 10 07:32:38  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818818   PROCESS TIME : Thu Dec 10 07:32:55  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818819   PROCESS TIME : Thu Dec 10 07:33:11  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818820   PROCESS TIME : Thu Dec 10 07:33:19  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818821   PROCESS TIME : Thu Dec 10 07:33:21  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818822   PROCESS TIME : Thu Dec 10 07:33:21  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818823   PROCESS TIME : Thu Dec 10 07:33:45  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818824   PROCESS TIME : Thu Dec 10 07:34:16  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818825   PROCESS TIME : Thu Dec 10 07:34:22  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818826   PROCESS TIME : Thu Dec 10 07:34:26  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818827   PROCESS TIME : Thu Dec 10 07:34:35  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818828   PROCESS TIME : Thu Dec 10 07:34:39  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818829   PROCESS TIME : Thu Dec 10 07:34:44  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818830   PROCESS TIME : Thu Dec 10 07:35:29  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818831   PROCESS TIME : Thu Dec 10 07:35:29  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818832   PROCESS TIME : Thu Dec 10 07:35:38  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818833   PROCESS TIME : Thu Dec 10 07:35:39  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818834   PROCESS TIME : Thu Dec 10 07:35:59  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818835   PROCESS TIME : Thu Dec 10 07:35:59  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818836   PROCESS TIME : Thu Dec 10 07:36:47  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818837   PROCESS TIME : Thu Dec 10 07:36:59  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818838   PROCESS TIME : Thu Dec 10 07:38:35  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818839   PROCESS TIME : Thu Dec 10 07:39:39  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818840   PROCESS TIME : Thu Dec 10 07:39:45  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818841   PROCESS TIME : Thu Dec 10 07:39:56  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818842   PROCESS TIME : Thu Dec 10 07:40:28  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818843   PROCESS TIME : Thu Dec 10 07:40:34  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818844   PROCESS TIME : Thu Dec 10 07:40:47  2026
+Response: {"list":[{"retcde":30188,"retmsg":"Patient record (patient key) not found in OPAS "},{"retcde":30188,"retmsg":"Patient record (patient key) not found in OPAS "},{"retcde":30188,"retmsg":"Patient record (patient key) not found in OPAS "},{"retcde":30188,"retmsg":"Patient record (patient key) not found in OPAS "}],"code":0}
+### BATCHNO     818845   PROCESS TIME : Thu Dec 10 07:40:49  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818846   PROCESS TIME : Thu Dec 10 07:40:52  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818847   PROCESS TIME : Thu Dec 10 07:40:56  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818848   PROCESS TIME : Thu Dec 10 07:40:56  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818849   PROCESS TIME : Thu Dec 10 07:41:06  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818850   PROCESS TIME : Thu Dec 10 07:41:45  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818851   PROCESS TIME : Thu Dec 10 07:42:58  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818852   PROCESS TIME : Thu Dec 10 07:42:58  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818853   PROCESS TIME : Thu Dec 10 07:43:00  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818854   PROCESS TIME : Thu Dec 10 07:43:08  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818855   PROCESS TIME : Thu Dec 10 07:43:20  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818856   PROCESS TIME : Thu Dec 10 07:43:26  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818857   PROCESS TIME : Thu Dec 10 07:43:30  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818858   PROCESS TIME : Thu Dec 10 07:43:30  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818859   PROCESS TIME : Thu Dec 10 07:44:37  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818860   PROCESS TIME : Thu Dec 10 07:44:41  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818861   PROCESS TIME : Thu Dec 10 07:44:46  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818862   PROCESS TIME : Thu Dec 10 07:44:47  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818863   PROCESS TIME : Thu Dec 10 07:44:47  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818864   PROCESS TIME : Thu Dec 10 07:44:50  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818865   PROCESS TIME : Thu Dec 10 07:45:02  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818866   PROCESS TIME : Thu Dec 10 07:45:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818867   PROCESS TIME : Thu Dec 10 07:45:12  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818868   PROCESS TIME : Thu Dec 10 07:45:20  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818869   PROCESS TIME : Thu Dec 10 07:45:28  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818870   PROCESS TIME : Thu Dec 10 07:45:28  2026
+Response: {"list":[],"code":0}
+##
+## F6 for FCSORADB finished at Thu Dec 10 07:45:29  2026
+##
+##
+## Process F6 for FCSORADB
+## Batch Date: 261209  Start Time Thu Dec 10 18:00:00  2026
+##
+### BATCHNO     818801   PROCESS TIME : Thu Dec 10 18:00:01  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818802   PROCESS TIME : Thu Dec 10 18:00:02  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818803   PROCESS TIME : Thu Dec 10 18:00:02  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818804   PROCESS TIME : Thu Dec 10 18:00:02  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818805   PROCESS TIME : Thu Dec 10 18:00:02  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818806   PROCESS TIME : Thu Dec 10 18:00:02  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818807   PROCESS TIME : Thu Dec 10 18:00:02  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818808   PROCESS TIME : Thu Dec 10 18:00:03  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818809   PROCESS TIME : Thu Dec 10 18:00:03  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818810   PROCESS TIME : Thu Dec 10 18:00:03  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818811   PROCESS TIME : Thu Dec 10 18:00:03  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818812   PROCESS TIME : Thu Dec 10 18:00:03  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818813   PROCESS TIME : Thu Dec 10 18:00:03  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818814   PROCESS TIME : Thu Dec 10 18:00:03  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818815   PROCESS TIME : Thu Dec 10 18:00:04  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818816   PROCESS TIME : Thu Dec 10 18:00:04  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818817   PROCESS TIME : Thu Dec 10 18:00:04  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818818   PROCESS TIME : Thu Dec 10 18:00:04  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818819   PROCESS TIME : Thu Dec 10 18:00:04  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818820   PROCESS TIME : Thu Dec 10 18:00:04  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818821   PROCESS TIME : Thu Dec 10 18:00:04  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818822   PROCESS TIME : Thu Dec 10 18:00:05  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818823   PROCESS TIME : Thu Dec 10 18:00:05  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818824   PROCESS TIME : Thu Dec 10 18:00:05  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818825   PROCESS TIME : Thu Dec 10 18:00:05  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818826   PROCESS TIME : Thu Dec 10 18:00:05  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818827   PROCESS TIME : Thu Dec 10 18:00:05  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818828   PROCESS TIME : Thu Dec 10 18:00:05  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818829   PROCESS TIME : Thu Dec 10 18:00:05  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818830   PROCESS TIME : Thu Dec 10 18:00:06  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818831   PROCESS TIME : Thu Dec 10 18:00:06  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818832   PROCESS TIME : Thu Dec 10 18:00:06  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818833   PROCESS TIME : Thu Dec 10 18:00:06  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818834   PROCESS TIME : Thu Dec 10 18:00:06  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818835   PROCESS TIME : Thu Dec 10 18:00:06  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818836   PROCESS TIME : Thu Dec 10 18:00:06  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818837   PROCESS TIME : Thu Dec 10 18:00:06  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818838   PROCESS TIME : Thu Dec 10 18:00:07  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818839   PROCESS TIME : Thu Dec 10 18:00:07  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818840   PROCESS TIME : Thu Dec 10 18:00:07  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818841   PROCESS TIME : Thu Dec 10 18:00:07  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818842   PROCESS TIME : Thu Dec 10 18:00:07  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818843   PROCESS TIME : Thu Dec 10 18:00:07  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818844   PROCESS TIME : Thu Dec 10 18:00:07  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818845   PROCESS TIME : Thu Dec 10 18:00:07  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818846   PROCESS TIME : Thu Dec 10 18:00:08  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818847   PROCESS TIME : Thu Dec 10 18:00:08  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818848   PROCESS TIME : Thu Dec 10 18:00:08  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818849   PROCESS TIME : Thu Dec 10 18:00:08  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818850   PROCESS TIME : Thu Dec 10 18:00:08  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818851   PROCESS TIME : Thu Dec 10 18:00:08  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818852   PROCESS TIME : Thu Dec 10 18:00:08  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818853   PROCESS TIME : Thu Dec 10 18:00:08  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818854   PROCESS TIME : Thu Dec 10 18:00:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818855   PROCESS TIME : Thu Dec 10 18:00:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818856   PROCESS TIME : Thu Dec 10 18:00:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818857   PROCESS TIME : Thu Dec 10 18:00:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818858   PROCESS TIME : Thu Dec 10 18:00:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818859   PROCESS TIME : Thu Dec 10 18:00:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818860   PROCESS TIME : Thu Dec 10 18:00:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818861   PROCESS TIME : Thu Dec 10 18:00:09  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818862   PROCESS TIME : Thu Dec 10 18:00:10  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818863   PROCESS TIME : Thu Dec 10 18:00:10  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818864   PROCESS TIME : Thu Dec 10 18:00:10  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818865   PROCESS TIME : Thu Dec 10 18:00:10  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818866   PROCESS TIME : Thu Dec 10 18:00:10  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818867   PROCESS TIME : Thu Dec 10 18:00:10  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818868   PROCESS TIME : Thu Dec 10 18:00:10  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818869   PROCESS TIME : Thu Dec 10 18:00:11  2026
+Response: {"list":[],"code":0}
+### BATCHNO     818870   PROCESS TIME : Thu Dec 10 18:00:11  2026
+Response: {"list":[],"code":0}
+##
+## F6 for FCSORADB finished at Thu Dec 10 18:00:12  2026
+##

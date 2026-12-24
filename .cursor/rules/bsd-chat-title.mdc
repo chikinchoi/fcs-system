@@ -1,0 +1,15 @@
+---
+description: Rename the Cursor chat when the user provides a BSD number
+alwaysApply: true
+---
+
+# BSD chat title
+
+When the user provides a BSD number, rename the Cursor chat title to:
+
+`<BSD number> - <issue about>`
+
+- BSD is a production case raised by a user.
+- Use the BSD number exactly as given (example: `CC410941`).
+- After the hyphen, write a short issue summary from the request.
+- Example: `CC410941 - SOPD Drug MOE unvat but still payable`

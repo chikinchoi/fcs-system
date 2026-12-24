@@ -2,7 +2,7 @@
 
 Read-only download of FCS application logs. It replaces the FileZilla copy into `D:\FCS\remote-log`.
 
-The script lists the configured directories and downloads the named files. It does not upload, delete, rename, or change anything on the server. A failed login stops the run at once and is not tried again.
+WinSCP lists the configured directories and downloads the named files. It does not upload, delete, rename, or change anything on the server. Reconnect is off. A failed password stops the run at once and is not tried again.
 
 ## Setup
 
@@ -29,32 +29,32 @@ An empty password is refused before any login. A host with no password of its ow
 From the `fcs-system` folder:
 
 ```text
-py -3 self-scripts/pull-server/pull-log/pull-log.py sit
-py -3 self-scripts/pull-server/pull-log/pull-log.py uat
-py -3 self-scripts/pull-server/pull-log/pull-log.py prod
-py -3 self-scripts/pull-server/pull-log/pull-log.py prod --primary 78
-py -3 self-scripts/pull-server/pull-log/pull-log.py prod --all
+py -3 self-scripts/pull-server/pull-log/pull-log-winscp.py sit
+py -3 self-scripts/pull-server/pull-log/pull-log-winscp.py uat
+py -3 self-scripts/pull-server/pull-log/pull-log-winscp.py prod --primary 76
+py -3 self-scripts/pull-server/pull-log/pull-log-winscp.py prod --primary 78
+py -3 self-scripts/pull-server/pull-log/pull-log-winscp.py prod --all
 ```
 
 `--dry-run` logs in once, lists the matching files, and does not download.
 
-Run one environment at a time. `prod` pulls the pair named in `primary`. That is `76a` and `76b`. When production is running on the other pair, use `--primary 78`, or change `primary` in `prod.json` to `["78a", "78b"]`. `--all` pulls 76a, 76b, 78a, and 78b. If a login fails, the run stops and the remaining hosts are not contacted. If a host does not answer, that host is reported and the next selected host is tried once.
+Run one environment at a time. `prod --primary 76` pulls 76a and 76b. `prod --primary 78` pulls 78a and 78b. `prod --all` pulls 76a, 76b, 78a, and 78b. The weekday task runs `pull-all.bat`, which pulls SIT, UAT, and `prod --all`. If a login fails, the run stops and the remaining hosts are not contacted. If a host does not answer, that host is reported and the next selected host is tried once.
 
 ## What it downloads
 
-Each `files` entry is one current log. `rotated_days` also takes siblings in the same directory whose names start with that file plus a dot, including `.gz`, when the remote modification time is inside the window. The scheduled pull uses 14 so a file still on the server is copied before the server deletes it. `0` downloads the current file only. At most 30 rotated siblings are taken per file. A local file of the same size is left in place. Files the server later removes stay on disk.
+Each `files` entry is one current log. `rotated_days` also takes siblings in the same directory whose names start with that file plus a dot, when the remote modification time is inside the window. For one rotated day, the `.gz` is saved and the plain rotated names for that day are left on the server. A plain rotated file is saved only when that day has no `.gz` yet. The scheduled pull uses 14 so a file still on the server is copied before the server deletes it. A run from the FCS-system page passes `--days 1`, which overrides the json for that run. `pull-all.bat` does not pass `--days`, so the weekday task still uses 14. `0` downloads the current file only. At most 30 rotated siblings are taken per file. A local file of the same size is left in place. Files the server later removes stay on disk. Files already in the output folder are not deleted.
 
 A rotated file keeps the local name and adds the remote suffix.
 
 ## Output
 
-SIT goes to `D:\FCS\remote-log\pull-log\sit`. UAT goes to `D:\FCS\remote-log\pull-log\uat`. Production goes to `D:\FCS\remote-log\pull-log\prod`, with one folder per server:
+SIT goes to `D:\FCS\self-scripts-output\pull-server\pull-log\sit`. UAT goes to `D:\FCS\self-scripts-output\pull-server\pull-log\uat`. Production goes to `D:\FCS\self-scripts-output\pull-server\pull-log\prod`, with one folder per server:
 
 ```text
-D:\FCS\remote-log\pull-log\prod\76a\
-D:\FCS\remote-log\pull-log\prod\76b\
-D:\FCS\remote-log\pull-log\prod\78a\
-D:\FCS\remote-log\pull-log\prod\78b\
+D:\FCS\self-scripts-output\pull-server\pull-log\prod\76a\
+D:\FCS\self-scripts-output\pull-server\pull-log\prod\76b\
+D:\FCS\self-scripts-output\pull-server\pull-log\prod\78a\
+D:\FCS\self-scripts-output\pull-server\pull-log\prod\78b\
 ```
 
 Each environment folder has `fcs`, `kiosk`, and `payha`. `fcs` holds `fcs_app.log` and `fcs_api.log`. `kiosk` holds `kiosk.log`. `payha` holds `fcshapay.log`. Rotated names stay in the same folder. The server folder is the only thing that distinguishes 76a from 76b. Change `local_dir` in the json to use another folder.

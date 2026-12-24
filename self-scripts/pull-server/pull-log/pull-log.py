@@ -1,4 +1,7 @@
-"""Download FCS application logs over SFTP. Read-only.
+"""Shared checks for the application-log pull. The download itself is WinSCP.
+
+Running this file starts pull-log-winscp.py. That session lists and downloads
+only. A bad password is not tried again.
 
 Each run lists the configured directories and downloads the named logs into
 the local folder for that environment. It never uploads, deletes, renames,
@@ -9,14 +12,16 @@ and does not try again, so the account is not locked by retries.
 
   py -3 self-scripts/pull-server/pull-log/pull-log.py sit
   py -3 self-scripts/pull-server/pull-log/pull-log.py uat
-  py -3 self-scripts/pull-server/pull-log/pull-log.py prod
+  py -3 self-scripts/pull-server/pull-log/pull-log.py prod --primary 76
   py -3 self-scripts/pull-server/pull-log/pull-log.py prod --primary 78
   py -3 self-scripts/pull-server/pull-log/pull-log.py prod --all
+  py -3 self-scripts/pull-server/pull-log/pull-log.py sit --days 1
   py -3 self-scripts/pull-server/pull-log/pull-log.py prod --dry-run
   py -3 self-scripts/pull-server/pull-log/pull-log.py --self-test
 """
 
 import argparse
+import importlib.util
 import json
 import os
 import socket
@@ -134,10 +139,16 @@ def load_config(path):
     for host in hosts:
         fill_login(host)
         for key in ("host", "username", "password"):
-            if not isinstance(host.get(key), str) or host.get(key) == "":
+            value = host.get(key)
+            if key == "password" and isinstance(value, str):
+                value = value.strip()
+                host[key] = value
+            if not isinstance(value, str) or value == "":
                 raise SystemExit(
-                    f"{path} host {host.get('host', '?')} needs a non-empty {key}. "
+                    f"NO PASSWORD for {host.get('username', '?')}@{host.get('host', '?')}. "
                     "Login was not attempted."
+                    if key == "password"
+                    else f"{path} host {host.get('host', '?')} needs a non-empty {key}. Login was not attempted."
                 )
         host["port"] = int(host.get("port", 22))
         files = host.get("files")
@@ -199,9 +210,29 @@ def select_entries(entries, remote_name, rotated_days, now):
         elif cutoff is not None and name.startswith(remote_name + "."):
             if (entry.st_mtime or 0) >= cutoff:
                 rotated.append(entry)
+    rotated = prefer_zip(remote_name, rotated)
     rotated.sort(key=lambda item: item.st_mtime or 0, reverse=True)
     dropped = max(0, len(rotated) - ROTATED_CAP)
     return current, rotated[:ROTATED_CAP], dropped
+
+
+def prefer_zip(remote_name, rotated):
+    """One zip per rotated day. Keep a plain rotated file only when that day has no zip."""
+    prefix = remote_name + "."
+    by_day = {}
+    other = []
+    for entry in rotated:
+        rest = entry.filename[len(prefix):]
+        day = rest[:10]
+        if len(day) == 10 and day[4] == "-" and day[7] == "-" and day.replace("-", "").isdigit():
+            by_day.setdefault(day, []).append(entry)
+        else:
+            other.append(entry)
+    kept = list(other)
+    for group in by_day.values():
+        zips = [entry for entry in group if entry.filename.endswith(".gz")]
+        kept.extend(zips if zips else group)
+    return kept
 
 
 def rotated_local_name(local_name, remote_name, rotated_name):
@@ -330,8 +361,8 @@ def pull(config, connect, dry_run=False, now=None):
             raise
         except Exception as error:
             log(
-                f"connection failed for {host['username']}@{host['host']}: "
-                f"{type(error).__name__}: {error}. No retry.",
+                f"LOGIN FAILED {host['username']}@{host['host']}. No retry. "
+                f"{type(error).__name__}: {error}",
                 [],
             )
             missing.append(
@@ -458,6 +489,12 @@ def build_parser():
         action="store_true",
         help="Pull every host in the json, including the standby pair",
     )
+    parser.add_argument(
+        "--days",
+        type=int,
+        default=None,
+        help="Days of rotated logs to copy. Overrides rotated_days in the json. The current log is always copied.",
+    )
     parser.add_argument("--self-test", action="store_true", help="Run local checks only")
     return parser
 
@@ -484,24 +521,27 @@ def main(argv):
     if args.all and args.primary:
         raise SystemExit("Use either --all or --primary")
     config = load_config(config_path(args.env))
+    if args.days is not None:
+        if args.days < 0:
+            raise SystemExit("--days must be a whole number, 0 or more")
+        config["rotated_days"] = args.days
     config["hosts"] = choose_hosts(config, args.primary, args.all)
     secrets = secrets_in(config)
     chosen = ", ".join(host.get("dir") or host["host"] for host in config["hosts"])
     log(f"servers {chosen}", secrets)
+    log(f"rotated days {config['rotated_days']}", secrets)
     attempted = set()
 
     def connect(host):
-        log(f"connecting {host['username']}@{host['host']}:{host['port']}", secrets)
-        return connect_once(host, attempted)
+        log(f"login {host['username']}@{host['host']}:{host['port']}", secrets)
+        client = connect_once(host, attempted)
+        log(f"LOGIN SUCCESS {host['username']}@{host['host']}", secrets)
+        return client
 
     try:
         saved, missing, notes = pull(config, connect, dry_run=args.dry_run)
     except AuthStop as stop:
-        log(
-            f"AUTHENTICATION FAILED for {stop.username}@{stop.host}. "
-            "Stopped. No retry.",
-            secrets,
-        )
+        log(f"LOGIN FAILED {stop.username}@{stop.host}. No retry.", secrets)
         return 2
     except KeyboardInterrupt:
         log("Stopped. Remote files were not changed. No further login.", secrets)
@@ -553,6 +593,19 @@ def self_test():
     current_only, none, _ = select_entries(entries, "fcs_app.log", 0, now)
     assert current_only.filename == "fcs_app.log"
     assert none == []
+    dupes = [
+        Entry("fcs_app.log", reg, now, 100),
+        Entry("fcs_app.log.2026-11-25", reg, now - 100, 500),
+        Entry("fcs_app.log.2026-11-25.20261125.170553", reg, now - 90, 500),
+        Entry("fcs_app.log.2026-11-25.20261125.170553.gz", reg, now - 80, 40),
+        Entry("fcs_app.log.2026-12-01", reg, now - 50, 80),
+    ]
+    _, chosen, _ = select_entries(dupes, "fcs_app.log", 14, now)
+    chosen_names = [item.filename for item in chosen]
+    assert chosen_names == [
+        "fcs_app.log.2026-12-01",
+        "fcs_app.log.2026-11-25.20261125.170553.gz",
+    ], chosen_names
 
     class Raw:
         def listdir_attr(self, path):
@@ -674,6 +727,21 @@ def self_test():
             assert "not attempted" in str(error)
     finally:
         blank.unlink(missing_ok=True)
+    spaces = HERE / "_blank_password_check.json"
+    spaces.write_text(
+        '{"local_dir":"D:/FCS/remote-log/pull-log/sit","rotated_days":0,'
+        '"hosts":[{"host":"eaptst72a","username":"pbrcbar","password":"   ",'
+        '"files":[{"remote":"/appl/pbrcbar/log/fcs/fcs_app.log","local":"fcs/fcs_app.log"}]}]}',
+        encoding="utf-8",
+    )
+    try:
+        try:
+            load_config(spaces)
+            raise AssertionError("blank password was accepted")
+        except SystemExit as error:
+            assert "not attempted" in str(error)
+    finally:
+        spaces.unlink(missing_ok=True)
 
     sample = {
         "primary": ["76a", "76b"],
@@ -694,5 +762,16 @@ def self_test():
         pass
 
 
+def run_winscp(argv):
+    spec = importlib.util.spec_from_file_location(
+        "pull_log_winscp", Path(__file__).resolve().parent / "pull-log-winscp.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.main(argv)
+
+
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    if "--self-test" in sys.argv[1:]:
+        sys.exit(main(sys.argv[1:]))
+    sys.exit(run_winscp(sys.argv[1:]))

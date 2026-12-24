@@ -4,7 +4,7 @@
   var DAY_KEY = "fcs-system:day:date";
   var root = document.getElementById("view-day");
   var connect = localStorage.getItem(CONNECT_KEY) || "";
-  var user = localStorage.getItem(USER_KEY) || "";
+  var user = localStorage.getItem(USER_KEY) || "fcs_app";
   var running = false;
   var stopCtrl = null;
   var DHP_ROLLOUT = {
@@ -25,6 +25,7 @@
 
   render();
   root.addEventListener("input", onInput);
+  root.addEventListener("change", onInput);
   root.addEventListener("click", onClick);
 
   function onInput(e) {
@@ -89,7 +90,7 @@
       '<div class="health-page">' +
       '<div class="dash-top"><h1>Day counts</h1><p class="src">One calendar day, every hospital. Drug charging counts rows whose fc_upd_dtm falls on that day. Case services count upd_dtm. The read runs when an index starts with that time, or with the hospital and then that time. Password is used for this check and is not stored. The database read does not write. Disconnect closes the session if a read is still running.</p></div>' +
       '<div class="reg-fields">' +
-      '<label class="wide">Connection string<input id="day-connect" class="url" spellcheck="false" placeholder="host:port/service" autocomplete="off" value="' + escapeAttr(connect) + '"></label>' +
+      connectField("day-connect", connect) +
       '<label>Username<input id="day-user" spellcheck="false" autocomplete="off" value="' + escapeAttr(user) + '"></label>' +
       '<label>Password<input id="day-pass" type="password" autocomplete="off"></label>' +
       '<label>Day<input id="day-date" type="date" value="' + escapeAttr(saved) + '"></label>' +
@@ -223,5 +224,18 @@
 
   function escapeAttr(text) {
     return escapeText(text).replace(/"/g, "&quot;");
+  }
+
+  function connectField(id, value) {
+    var list = [
+      "jdbc:oracle:thin:@//pbroratst12c-vip:29801/CPBR0P1",
+      "jdbc:oracle:thin:@//pbroratst11a-vip:29803/PAYHATS2",
+      "jdbc:oracle:thin:@//pbrc-fcsds21-vip:20110/FCSAPP"
+    ];
+    if (value && list.indexOf(value) < 0) list.unshift(value);
+    var options = '<option value="">Choose</option>' + list.map(function (item) {
+      return '<option value="' + escapeAttr(item) + '"' + (item === value ? " selected" : "") + ">" + escapeText(item) + "</option>";
+    }).join("");
+    return '<label class="wide">Connection string<select id="' + id + '">' + options + "</select></label>";
   }
 })();

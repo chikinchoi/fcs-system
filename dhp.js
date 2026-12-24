@@ -5,13 +5,14 @@
   var root = document.getElementById("view-dhp");
   var hospital = localStorage.getItem(HOSP_KEY) || "HHH";
   var connect = localStorage.getItem(CONNECT_KEY) || "";
-  var user = localStorage.getItem(USER_KEY) || "";
+  var user = localStorage.getItem(USER_KEY) || "fcs_app";
   var running = false;
   var stopCtrl = null;
   var selected = "";
 
   render();
   root.addEventListener("input", onInput);
+  root.addEventListener("change", onInput);
   root.addEventListener("click", onClick);
 
   function onInput(e) {
@@ -86,7 +87,7 @@
       '<div class="health-page">' +
       '<div class="dash-top"><h1>DHP before and after</h1><p class="src">HHH is the first hospital on the new endpoint. Connect and load counts the new-endpoint calls in the range. Compare calls the old SOAP endpoint for that one request and checks the fields the payment code stores. Handled means the mapping already stores the same result. Password is used for this check and is not stored. The database read does not write.</p></div>' +
       '<div class="reg-fields">' +
-      '<label class="wide">Connection string<input id="dhp-connect" class="url" spellcheck="false" placeholder="host:port/service" autocomplete="off" value="' + escapeAttr(connect) + '"></label>' +
+      connectField("dhp-connect", connect) +
       '<label>Username<input id="dhp-user" spellcheck="false" autocomplete="off" value="' + escapeAttr(user) + '"></label>' +
       '<label>Password<input id="dhp-pass" type="password" autocomplete="off"></label>' +
       '<label>Hospital<input id="dhp-hospital" class="short" maxlength="10" spellcheck="false" value="' + escapeAttr(hospital) + '"></label>' +
@@ -271,5 +272,18 @@
 
   function escapeAttr(value) {
     return escapeText(value).replace(/"/g, "&quot;");
+  }
+
+  function connectField(id, value) {
+    var list = [
+      "jdbc:oracle:thin:@//pbroratst12c-vip:29801/CPBR0P1",
+      "jdbc:oracle:thin:@//pbroratst11a-vip:29803/PAYHATS2",
+      "jdbc:oracle:thin:@//pbrc-fcsds21-vip:20110/FCSAPP"
+    ];
+    if (value && list.indexOf(value) < 0) list.unshift(value);
+    var options = '<option value="">Choose</option>' + list.map(function (item) {
+      return '<option value="' + escapeAttr(item) + '"' + (item === value ? " selected" : "") + ">" + escapeText(item) + "</option>";
+    }).join("");
+    return '<label class="wide">Connection string<select id="' + id + '">' + options + "</select></label>";
   }
 })();

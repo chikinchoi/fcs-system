@@ -1,0 +1,15 @@
+{
+  "saved": true,
+  "items": [
+    {
+      "title": "Duplicate mobile receipt",
+      "points": [
+        "PayHa called FCS save and then retried, so two receipts were written in fcs.fc_receipts.",
+        "Remove one receipt, and set the receipt amount on fc_case_services.",
+        "Do this before FCS dayend. After the receipt is interfaced to NBI, other PBRC work is involved."
+      ],
+      "sqlNote": "Paste this into SQL Developer on the FCS production database. Run the two selects first, then the delete and the update.",
+      "sql": "select * from fcs.fc_receipts where  hospital_cde ='QMH' and receipt_no ='DRQ3877580'\nselect * from fcs.fc_receipts where  hospital_cde ='QMH' and receipt_no ='DRQ387759Y'\n\ndelete from fcs.fc_receipts where  hospital_cde ='QMH' and receipt_no ='DRQ3877580'\nupdate fcs.fc_case_services set receipt_amt =60 ,  upd_dtm = systimestamp   where hospital_cde ='QMH' and case_no ='MECW26102664' and trunc(service_dtm )>=  TO_DATE('20261214' , 'YYYYMMDD')\n"
+    }
+  ]
+}

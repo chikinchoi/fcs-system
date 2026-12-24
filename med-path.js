@@ -6,12 +6,13 @@
   if (!root) return;
   var hospital = localStorage.getItem(HOSP_KEY) || "";
   var connect = localStorage.getItem(CONNECT_KEY) || "";
-  var user = localStorage.getItem(USER_KEY) || "";
+  var user = localStorage.getItem(USER_KEY) || "fcs_app";
   var running = false;
   var stopCtrl = null;
 
   render();
   root.addEventListener("input", onInput);
+  root.addEventListener("change", onInput);
   root.addEventListener("click", onClick);
 
   function onInput(e) {
@@ -77,7 +78,7 @@
       '<div class="health-page">' +
       '<div class="dash-top"><h1>CMS path healthness</h1><p class="src">Password is used for this check and is not stored. One database session is opened for this page and closed when the load finishes. Disconnect closes it sooner. Each read stops after 8 seconds. This session is not the MOE and receipts session. The read is the newest tlog row in each table. The date and hospital boxes match that page and are not applied, because the index can return one newest row for the whole table.</p></div>' +
       '<div class="reg-fields">' +
-      '<label class="wide">Connection string<input id="path-connect" class="url" spellcheck="false" placeholder="host:port/service" autocomplete="off" value="' + escapeAttr(connect) + '"></label>' +
+      connectField("path-connect", connect) +
       '<label>Username<input id="path-user" spellcheck="false" autocomplete="off" value="' + escapeAttr(user) + '"></label>' +
       '<label>Password<input id="path-pass" type="password" autocomplete="off"></label>' +
       '<label>Hospital<input id="path-hospital" class="short" maxlength="10" spellcheck="false" placeholder="All" value="' + escapeAttr(hospital) + '"></label>' +
@@ -194,5 +195,18 @@
 
   function escapeAttr(text) {
     return escapeText(text).replace(/"/g, "&quot;");
+  }
+
+  function connectField(id, value) {
+    var list = [
+      "jdbc:oracle:thin:@//pbroratst12c-vip:29801/CPBR0P1",
+      "jdbc:oracle:thin:@//pbroratst11a-vip:29803/PAYHATS2",
+      "jdbc:oracle:thin:@//pbrc-fcsds21-vip:20110/FCSAPP"
+    ];
+    if (value && list.indexOf(value) < 0) list.unshift(value);
+    var options = '<option value="">Choose</option>' + list.map(function (item) {
+      return '<option value="' + escapeAttr(item) + '"' + (item === value ? " selected" : "") + ">" + escapeText(item) + "</option>";
+    }).join("");
+    return '<label class="wide">Connection string<select id="' + id + '">' + options + "</select></label>";
   }
 })();

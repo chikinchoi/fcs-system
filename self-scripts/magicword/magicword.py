@@ -28,7 +28,9 @@ magic_words = [
     ("four", "20260928"),
     ("wild", "20261015"),
     ("cats", "20261111"),
-    
+    ("hunt", "20261130"),
+    ("tiny", "20261221")
+   
 ]
 
 # Loop through each magic word

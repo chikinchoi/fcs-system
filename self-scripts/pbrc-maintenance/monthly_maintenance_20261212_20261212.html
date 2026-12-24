@@ -1,0 +1,3159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Maintenance 20261011</title>
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      background: #fff;
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    .doc-header h1 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+    .doc-meta { color: var(--muted); font-size: 0.95rem; }
+    .doc-meta span { margin-right: 1.5rem; }
+    .summary-section {
+      margin-bottom: 2rem;
+      page-break-inside: avoid;
+    }
+    .summary-section h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+    }
+    .summary-note {
+      margin: 0 0 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .summary-table th,
+    .summary-table td {
+      border: 1px solid #94a3b8;
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .summary-table td:nth-child(2) {
+      white-space: pre-line;
+    }
+    .summary-table th {
+      background: #e2e8f0;
+      font-weight: 600;
+    }
+    .summary-table td:first-child,
+    .summary-table th:first-child {
+      width: 4.5rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .summary-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .floating-toc {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 900;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: stretch;
+    }
+    .floating-toc-zone {
+      width: 16px;
+      flex-shrink: 0;
+      background: transparent;
+      transition: background 0.2s ease;
+    }
+    .floating-toc:hover .floating-toc-zone {
+      background: linear-gradient(to left, rgba(37, 99, 235, 0.1), transparent);
+    }
+    .floating-toc-panel {
+      width: 260px;
+      max-height: 100vh;
+      background: #fff;
+      border-left: 1px solid var(--border);
+      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: opacity 0.2s ease, transform 0.22s ease;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .floating-toc:hover .floating-toc-panel,
+    .floating-toc:focus-within .floating-toc-panel {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .floating-toc-header {
+      padding: 0.85rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .floating-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.5rem 0;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .floating-toc-list li { margin: 0; }
+    .floating-toc-list a {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      transition: background 0.12s;
+    }
+    .floating-toc-list a:hover {
+      background: #eff6ff;
+      color: var(--accent);
+    }
+    .floating-toc-list .toc-num {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .floating-toc-list a:hover .toc-num {
+      background: var(--accent);
+      color: #fff;
+    }
+    .floating-toc-list .toc-label {
+      flex: 1;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
+    }
+    .task-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      page-break-inside: avoid;
+      scroll-margin-top: 1.25rem;
+    }
+    .task-header { display: flex; gap: 1rem; align-items: flex-start; }
+    .step-num {
+      background: var(--accent);
+      color: #fff;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .task-header h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.1rem;
+      white-space: pre-line;
+    }
+    .task-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font-size: 0.875rem; }
+    .meta-item { color: var(--muted); }
+    .task-desc {
+      margin: 0.75rem 0 0 3rem;
+      white-space: pre-line;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .badge-pre-check { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .badge-stop { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .badge-apply-change { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .badge-resume { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    .badge-post-check { background: #faf5ff; color: #7e22ce; border-color: #e9d5ff; }
+    .procedure-block {
+      margin: 1rem 0 0 3rem;
+      padding: 1rem;
+      background: var(--surface);
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+    }
+    .procedure-block h4 { margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--muted); }
+    .procedure-content { font-size: 0.925rem; }
+    .procedure-content pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    .procedure-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+    }
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media print {
+      body { padding: 0; }
+      .task-card { break-inside: avoid; }
+      .floating-toc { display: none; }
+    }
+  </style>
+</head>
+<body>
+  
+    <nav class="floating-toc" aria-label="Task navigation">
+      <div class="floating-toc-zone"></div>
+      <div class="floating-toc-panel">
+        <div class="floating-toc-header">Tasks</div>
+        <ol class="floating-toc-list">
+          
+          <li>
+            <a href="#task-1">
+              <span class="toc-num">1</span>
+              <span class="toc-label">PBRC Maintenance (3 hours)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-2">
+              <span class="toc-num">2</span>
+              <span class="toc-label">Send email to OPAS/IPAS/CDR/PPP/EWS/EHP1(DB or webservice down after year 2026 only if over 7:00am)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-3">
+              <span class="toc-num">3</span>
+              <span class="toc-label">blackout EAP, DB, WLS servers during downtime (OEM) – before 00:00 and Auto-Messaging Blackout System (for pager)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-4">
+              <span class="toc-num">4</span>
+              <span class="toc-label">Submit CyberAck Request for EAP admin account (2 working days before maintenance)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-5">
+              <span class="toc-num">5</span>
+              <span class="toc-label">Send SOI (2 working days before downtime) to IOC to inform our downtime</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-6">
+              <span class="toc-num">6</span>
+              <span class="toc-label">Disable global audit 10-11:00 pm</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-7">
+              <span class="toc-num">7</span>
+              <span class="toc-label">Disable Waiver Monitoring (after 23:50 and before 00:00)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-8">
+              <span class="toc-num">8</span>
+              <span class="toc-label">Deactivate PBRC Scheduler for day end assessment list and swap pager/callMyIT (stop service from 00:00 to 01:00)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-9">
+              <span class="toc-num">9</span>
+              <span class="toc-label">Stop NBI Cloud Scheduler &amp; O/S balance checking for NBI @cdcpbr02 (stop service from 00:00 to 01:00) and managed server (until PBRC stopped)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-10">
+              <span class="toc-num">10</span>
+              <span class="toc-label">Stop xlogPBRC &amp; OALA waiver processes (stop service from 00:00 to 01:00) (EAP Cloud)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-11">
+              <span class="toc-num">11</span>
+              <span class="toc-label">Stop miniBAR senders OCP4 ****select max(id) from billing_schema.as_encounter**** &lt;--New step for performance of resume service</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-12">
+              <span class="toc-num">12</span>
+              <span class="toc-label">Disable PBRC Load Balancer (by redeploy)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-13">
+              <span class="toc-num">13</span>
+              <span class="toc-label">Disable all schedulers in application servers including the agent restart at 00:45</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-14">
+              <span class="toc-num">14</span>
+              <span class="toc-label">PayHA/Kiosk - Change to Maintenance Mode / Stop Managed servers (EAP) - ALL -&gt; Maintenance mode</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-15">
+              <span class="toc-num">15</span>
+              <span class="toc-label">Stop all PBRC WebLogic instances (skip IMM and stop IMM agent only)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-16">
+              <span class="toc-num">16</span>
+              <span class="toc-label">Housekeep of ECS checking log in PBRC</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-17">
+              <span class="toc-num">17</span>
+              <span class="toc-label">Reload GCRS RIS Standard Code Mapping</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-18">
+              <span class="toc-num">18</span>
+              <span class="toc-label">Reset bill running sequence</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-19">
+              <span class="toc-num">19</span>
+              <span class="toc-label">ASC deployment</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-20">
+              <span class="toc-num">20</span>
+              <span class="toc-label">New service code</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-21">
+              <span class="toc-num">21</span>
+              <span class="toc-label">Service code (billing rule)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-22">
+              <span class="toc-num">22</span>
+              <span class="toc-label">Archive big table</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-23">
+              <span class="toc-num">23</span>
+              <span class="toc-label">Housekeep of database listener.log , alert.log (ONLINE)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-24">
+              <span class="toc-num">24</span>
+              <span class="toc-label">Housekeeping of PO_RUN_HISTORY</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-25">
+              <span class="toc-num">25</span>
+              <span class="toc-label">Dynamic table and billing rule validation (e.g. billing rule/ new hospital)- preload</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-26">
+              <span class="toc-num">26</span>
+              <span class="toc-label">Housekeeping of IMM Logging</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-27">
+              <span class="toc-num">27</span>
+              <span class="toc-label">Housekeeping of PO_EVENT_QUEUE logging</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-28">
+              <span class="toc-num">28</span>
+              <span class="toc-label">Housekeeping of global audit</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-29">
+              <span class="toc-num">29</span>
+              <span class="toc-label">Post-Archive script - Grant access right</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-30">
+              <span class="toc-num">30</span>
+              <span class="toc-label">Restart and Housekeeping MIE</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-31">
+              <span class="toc-num">31</span>
+              <span class="toc-label">Enable Application Services and check log (Need to restart IMM if DB switchover/restart)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-32">
+              <span class="toc-num">32</span>
+              <span class="toc-label">Release / start OCP4 miniBAR sender ( ***Prerequisite***: )</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-33">
+              <span class="toc-num">33</span>
+              <span class="toc-label">enable Pay HA and Kiosk after pbrc_gateway resumed</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-34">
+              <span class="toc-num">34</span>
+              <span class="toc-label">Manual trigger day end assessment list</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-35">
+              <span class="toc-num">35</span>
+              <span class="toc-label">Monitor Error Count from WEBLOGIC log</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-36">
+              <span class="toc-num">36</span>
+              <span class="toc-label">Enable load balancer</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-37">
+              <span class="toc-num">37</span>
+              <span class="toc-label">Start O/S balance checking for NBI@cdcpbr02 and NBI Cloud O/S</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-38">
+              <span class="toc-num">38</span>
+              <span class="toc-label">Start NBI Scheduler at NBI Cloud Scheduler</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-39">
+              <span class="toc-num">39</span>
+              <span class="toc-label">Start XlogPBRC &amp; OALA Waiver processes (EAP Cloud)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-40">
+              <span class="toc-num">40</span>
+              <span class="toc-label">Enable all scheduled tasks in each App Server including agent restart at 00:45</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-41">
+              <span class="toc-num">41</span>
+              <span class="toc-label">Enable global audit (need to manual run GATHER_GLOBAL_AUDIT_NO_PARSING if resume after 3am)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-42">
+              <span class="toc-num">42</span>
+              <span class="toc-label">Enable Waiver Monitoring</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-43">
+              <span class="toc-num">43</span>
+              <span class="toc-label">Monitor Error Count from WEBLOGIC log</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-44">
+              <span class="toc-num">44</span>
+              <span class="toc-label">Verification</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-45">
+              <span class="toc-num">45</span>
+              <span class="toc-label">Post validation for this release:</span>
+            </a>
+          </li>
+          <li>
+            <a href="#task-46">
+              <span class="toc-num">46</span>
+              <span class="toc-label">Housekeep the report server excel/zip file and weblogic servers</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </nav>
+  <header class="doc-header">
+    <h1>Monthly Maintenance 20261011</h1>
+    <div class="doc-meta">
+      <span><strong>Event date:</strong> 2026-10-11</span>
+      <span><strong>Template:</strong> Common downtime task v2</span>
+      <span><strong>Version:</strong> 0.0.1</span>
+      <span><strong>Created by:</strong> Way Chan</span>
+    </div>
+  </header>
+  <main>
+    
+    <section class="summary-section">
+      <h2>Task summary</h2>
+      <p class="summary-note">Select the table below to copy and paste into Excel.</p>
+      <table class="summary-table" border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Task ID</th>
+            <th>Task name</th>
+            <th>Execute time</th>
+            <th>Task type</th>
+            <th>Execute by</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td>1</td>
+          <td>PBRC Maintenance (3 hours)</td>
+          <td></td>
+          <td>other</td>
+          <td>Simon FUNG</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Send email to OPAS/IPAS/CDR/PPP/EWS/EHP1(DB or webservice down after year 2026 only if over 7:00am)</td>
+          <td></td>
+          <td>pre-check</td>
+          <td>Simon FUNG</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>blackout EAP, DB, WLS servers during downtime (OEM) – before 00:00 and Auto-Messaging Blackout System (for pager)</td>
+          <td></td>
+          <td>pre-check</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Submit CyberAck Request for EAP admin account (2 working days before maintenance)</td>
+          <td></td>
+          <td>pre-check</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Send SOI&nbsp; (2 working days before downtime) to IOC to inform our downtime</td>
+          <td></td>
+          <td>pre-check</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Disable global audit 10-11:00 pm</td>
+          <td></td>
+          <td>stop</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Disable Waiver Monitoring  (after 23:50 and before 00:00)</td>
+          <td></td>
+          <td>stop</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Deactivate PBRC Scheduler for day end assessment list and swap pager/callMyIT (stop service from 00:00 to 01:00)</td>
+          <td></td>
+          <td>stop</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Stop NBI Cloud Scheduler &amp; O/S balance checking for NBI @cdcpbr02 (stop service from 00:00 to 01:00) and managed server (until PBRC stopped) </td>
+          <td></td>
+          <td>stop</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Stop xlogPBRC&nbsp; &amp; OALA waiver processes (stop service from 00:00 to 01:00) (EAP Cloud)</td>
+          <td></td>
+          <td>stop</td>
+          <td>Gary</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Stop miniBAR senders OCP4 ****select max(id) from billing_schema.as_encounter**** &lt;--New step for performance of resume service</td>
+          <td></td>
+          <td>stop</td>
+          <td>Keung</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>Disable PBRC Load Balancer (by redeploy)</td>
+          <td></td>
+          <td>stop</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td>&nbsp;Disable all schedulers in application servers including the agent restart at 00:45</td>
+          <td></td>
+          <td>stop</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td>PayHA/Kiosk - Change to Maintenance Mode / Stop Managed servers (EAP) -  ALL -&gt; Maintenance mode</td>
+          <td></td>
+          <td>stop</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>Stop all PBRC WebLogic instances (skip IMM and stop IMM agent only)</td>
+          <td></td>
+          <td>stop</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td>Housekeep of ECS checking log in PBRC</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Keung</td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td>Reload GCRS RIS Standard Code Mapping</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Keung</td>
+        </tr>
+        <tr>
+          <td>18</td>
+          <td>Reset bill running sequence</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td>ASC deployment</td>
+          <td></td>
+          <td>apply change</td>
+          <td>ALL</td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td>New service code</td>
+          <td></td>
+          <td>apply change</td>
+          <td>David YU</td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td>Service code (billing rule) </td>
+          <td></td>
+          <td>apply change</td>
+          <td>Way CHAN</td>
+        </tr>
+        <tr>
+          <td>22</td>
+          <td>Archive big table</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Steven</td>
+        </tr>
+        <tr>
+          <td>23</td>
+          <td>Housekeep of database listener.log , alert.log (ONLINE)</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>24</td>
+          <td>Housekeeping of PO_RUN_HISTORY</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>25</td>
+          <td>Dynamic table and billing rule validation (e.g. billing rule/ new hospital)- preload</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Way Chan</td>
+        </tr>
+        <tr>
+          <td>26</td>
+          <td>Housekeeping of IMM Logging</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>27</td>
+          <td>Housekeeping of PO_EVENT_QUEUE logging</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>28</td>
+          <td>Housekeeping of global audit&nbsp;</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>29</td>
+          <td>Post-Archive script - Grant access right</td>
+          <td></td>
+          <td>apply change</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>30</td>
+          <td>Restart and Housekeeping MIE</td>
+          <td></td>
+          <td>apply change</td>
+          <td>David YU</td>
+        </tr>
+        <tr>
+          <td>31</td>
+          <td>Enable Application Services and check log (Need to restart IMM if DB switchover/restart) </td>
+          <td></td>
+          <td>resume</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>32</td>
+          <td>Release / start  OCP4 miniBAR sender ( ***Prerequisite***:&nbsp; ) </td>
+          <td></td>
+          <td>resume</td>
+          <td>Keung</td>
+        </tr>
+        <tr>
+          <td>33</td>
+          <td>enable Pay HA and Kiosk after pbrc_gateway resumed</td>
+          <td></td>
+          <td>resume</td>
+          <td>Leo</td>
+        </tr>
+        <tr>
+          <td>34</td>
+          <td>Manual trigger day end assessment list&nbsp;</td>
+          <td></td>
+          <td>resume</td>
+          <td>Keung</td>
+        </tr>
+        <tr>
+          <td>35</td>
+          <td>Monitor Error Count from WEBLOGIC log</td>
+          <td></td>
+          <td>resume</td>
+          <td>Keung</td>
+        </tr>
+        <tr>
+          <td>36</td>
+          <td>Enable load balancer&nbsp;</td>
+          <td></td>
+          <td>resume</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>37</td>
+          <td>Start O/S balance checking for NBI@cdcpbr02 and NBI Cloud O/S</td>
+          <td></td>
+          <td>resume</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>38</td>
+          <td>Start NBI Scheduler at NBI Cloud Scheduler</td>
+          <td></td>
+          <td>resume</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>39</td>
+          <td>Start  XlogPBRC &amp; OALA Waiver processes (EAP Cloud)</td>
+          <td></td>
+          <td>resume</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>40</td>
+          <td>Enable all scheduled tasks in each App Server including agent restart at 00:45</td>
+          <td></td>
+          <td>resume</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>41</td>
+          <td>Enable global audit (need to manual run GATHER_GLOBAL_AUDIT_NO_PARSING if resume after 3am)</td>
+          <td></td>
+          <td>resume</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>42</td>
+          <td>Enable Waiver Monitoring</td>
+          <td></td>
+          <td>resume</td>
+          <td>Gary </td>
+        </tr>
+        <tr>
+          <td>43</td>
+          <td>Monitor Error Count from WEBLOGIC log</td>
+          <td></td>
+          <td>resume</td>
+          <td>Simon FUNG</td>
+        </tr>
+        <tr>
+          <td>44</td>
+          <td>Verification</td>
+          <td></td>
+          <td>post-check</td>
+          <td>Simon FUNG</td>
+        </tr>
+        <tr>
+          <td>45</td>
+          <td>Post validation for this release:</td>
+          <td></td>
+          <td>post-check</td>
+          <td>Simon FUNG</td>
+        </tr>
+        <tr>
+          <td>46</td>
+          <td>Housekeep the report server excel/zip file and weblogic servers</td>
+          <td></td>
+          <td>resume</td>
+          <td>David YU</td>
+        </tr>
+        </tbody>
+      </table>
+    </section>
+    
+        <article class="task-card" id="task-1">
+          <header class="task-header">
+            <span class="step-num">1</span>
+            <div>
+              <h3>PBRC Maintenance (3 hours)</h3>
+              <div class="task-meta">
+                <span class="badge badge-other">other</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Simon FUNG</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc">1. Configuration Change on service code and GL (DY/Way allocation code)<br>2. ASC Phase2 Excess Amount (ALL)<br>3. Reset bill running sequence (Leo)<br>4. Housekeep + Restart MIE (DY)<br>5. Housekeep of GLOBAL_AUDIT_AS_ENCOUNTER (Steven)<br>6. Housekeep of ECS checking log in PBRC (Keung)<br>7. Reload GCRS RIS Standard Code Mapping in mini-BAR(Keung)<br></p>
+          
+        </article>
+
+        <article class="task-card" id="task-2">
+          <header class="task-header">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Send email to OPAS/IPAS/CDR/PPP/EWS/EHP1(DB or webservice down after year 2026 only if over 7:00am)</h3>
+              <div class="task-meta">
+                <span class="badge badge-pre-check">pre-check</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Simon FUNG</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-3">
+          <header class="task-header">
+            <span class="step-num">3</span>
+            <div>
+              <h3>blackout EAP, DB, WLS servers during downtime (OEM) – before 00:00 and Auto-Messaging Blackout System (for pager)</h3>
+              <div class="task-meta">
+                <span class="badge badge-pre-check">pre-check</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-4">
+          <header class="task-header">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Submit CyberAck Request for EAP admin account (2 working days before maintenance)</h3>
+              <div class="task-meta">
+                <span class="badge badge-pre-check">pre-check</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-5">
+          <header class="task-header">
+            <span class="step-num">5</span>
+            <div>
+              <h3>Send SOI&nbsp; (2 working days before downtime) to IOC to inform our downtime</h3>
+              <div class="task-meta">
+                <span class="badge badge-pre-check">pre-check</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-6">
+          <header class="task-header">
+            <span class="step-num">6</span>
+            <div>
+              <h3>Disable global audit 10-11:00 pm</h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: disable_global_audit_10_11_00_pm.md</h4>
+        <div class="procedure-content"><h1>Disable GLOBAL AUDIT</h1>
+<h2>1. Disable GLOBAL AUDIT scheduler 4hours ahead (HKHA)</h2>
+<pre><code>~ ssh pbrcadm@cdcpbr02
+cd script
+ksh disable_global_audit.sh
+</code></pre>
+<h2>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt; Result &gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;</h2>
+<pre><code>BEGIN DBMS_SCHEDULER.disable(&#39;HKHA.GLOBAL_AUDIT_PARSE&#39;); END;
+
+*
+ERROR at line 1:
+ORA-27478: job &quot;HKHA.GLOBAL_AUDIT_PARSE&quot; is running
+ORA-06512: at &quot;SYS.DBMS_ISCHED&quot;, line 4452
+ORA-06512: at &quot;SYS.DBMS_SCHEDULER&quot;, line 2737
+ORA-06512: at line 1   &lt;--Can ignore if this one is running
+PL/SQL procedure successfully completed.
+PL/SQL procedure successfully completed.
+PL/SQL procedure successfully completed.
+PL/SQL procedure successfully completed.
+
+JOB_NAME ENABLED
+---------------------------------------- ----------
+GATHER_GLOBAL_AUDIT_NO_PARSING FALSE
+GLOBAL_AUDIT_CONVERT_03 FALSE
+GLOBAL_AUDIT_CONVERT_02 FALSE
+GLOBAL_AUDIT_CONVERT_01 FALSE
+GLOBAL_AUDIT_PARSE FALSE (Can ignore if this one is TRUE)
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-7">
+          <header class="task-header">
+            <span class="step-num">7</span>
+            <div>
+              <h3>Disable Waiver Monitoring  (after 23:50 and before 00:00)</h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: disable_waiver_monitoring_after_23_50_and_before_00_00.md</h4>
+        <div class="procedure-content"><h1>Disable Waiver Monitoring</h1>
+<h2>1. Comment the crontab job in nbiadm@nbipqlvmcprd61a</h2>
+<pre><code>#* * * * * bash /appl/nbi/home/nbiadm/script/common_monitor_ext.sh B_SWD
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-8">
+          <header class="task-header">
+            <span class="step-num">8</span>
+            <div>
+              <h3>Deactivate PBRC Scheduler for day end assessment list and swap pager/callMyIT (stop service from 00:00 to 01:00)</h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: deactivate_pbrc_scheduler_for_day_end_assessment_list_and_swap_pager_callmyit_stop_service_from_00_00_to_01_00.md</h4>
+        <div class="procedure-content"><h1>Deactivate PBRC Scheduler for dayend assessment list</h1>
+<h2>1. Login DB (pbrc-ppbr0p11-vip) using pbrcprddbsup and run below sql</h2>
+<pre><code>exec jobrun_sup.deact_bak_assesslist(); 
+</code></pre>
+<hr>
+<p><em>The following will be obsolete (if the above is ok):</em></p>
+<pre><code>--backup old image
+insert into billing_schema.qrtz_cron_triggers_status_hist
+select systimestamp log_date, a.* from billing_schema.qrtz_cron_triggers_status a
+;
+Commit;
+</code></pre>
+<pre><code>--deactivate all
+update billing_schema.qrtz_cron_triggers_status set active = &#39;F&#39; where job_group = &#39;ASSESSMENT_LIST&#39;
+;
+Commit;
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-9">
+          <header class="task-header">
+            <span class="step-num">9</span>
+            <div>
+              <h3>Stop NBI Cloud Scheduler &amp; O/S balance checking for NBI @cdcpbr02 (stop service from 00:00 to 01:00) and managed server (until PBRC stopped) </h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: stop_nbi_cloud_scheduler_o_s_balance_checking_for_nbi_cdcpbr02_stop_service_from_00_00_to_01_00_and_managed_server_until_pbrc_stopped.md</h4>
+        <div class="procedure-content"><h1>Stop NBI Cloud Scheduler &amp; O/S balance checking for NBI</h1>
+<hr>
+<h2>Stop NBI Cloud Scheduler</h2>
+<ol>
+<li>Go to NBI Cloud Scheduler:</li>
+</ol>
+<pre><code>https://nbi-scheduler-intf-app-pbrc-prd-3.prdcld1.ha.org.hk/nbi-scheduler-intf-app/welcome
+</code></pre>
+<ol start="2">
+<li>Go to TAB - NBI, IMM, PASDHPWard, PASDHPEIS, PASDHPTxn and <strong>Press OFF ALL</strong></li>
+</ol>
+<hr>
+<h2>OS Balance (Turn OFF  NB1 CLOUD O/S): (Refer Note 1)</h2>
+<ol>
+<li>Use CorpDev A/C to get token</li>
+</ol>
+<pre><code>https://nbi-scheduler-intf-app-pbrc-dev-3.tstcld1.ha.org.hk/nbi-scheduler-intf-app/selftokenlogon
+</code></pre>
+<ol start="2">
+<li>Use Postman to Turn OFF  NBI Cloud O/S as Circult breaker for Primary and Secondary sites</li>
+</ol>
+<pre><code>Postman Header Parameter
+Authorization: [selftoken get from above]
+appName: selftoken
+userName: selftoken
+</code></pre>
+<pre><code>https://nbi-src-intf-wss-pbrc-prd-3.prdcld91.server.ha.org.hk/nbi-src-intf-wss/pbrcNbiNoNonEmergencyCheckDisable
+https://nbi-src-intf-wss-pbrc-prd-3.prdcld71.server.ha.org.hk/nbi-src-intf-wss/pbrcNbiNoNonEmergencyCheckDisable
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-10">
+          <header class="task-header">
+            <span class="step-num">10</span>
+            <div>
+              <h3>Stop xlogPBRC&nbsp; &amp; OALA waiver processes (stop service from 00:00 to 01:00) (EAP Cloud)</h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: stop_xlogpbrc_oala_waiver_processes_stop_service_from_00_00_to_01_00_eap_cloud.md</h4>
+        <div class="procedure-content"><h1>Stop xlogPBRC &amp; OALA Waiver Processes</h1>
+<hr>
+<ol>
+<li>Run below command</li>
+</ol>
+<pre><code>ssh pbrcadm@cdcpbr02
+
+cd /appl/pbrc/home/pbrcadm/xlogPBRC/prd
+ksh stopall_xlogPBRC.sh
+</code></pre>
+<ol start="2">
+<li>Go to Waiver Scheduler and stop the job</li>
+</ol>
+<pre><code>https://nbi-scheduler-intf-app-pbrc-prd-3.prdcld1.ha.org.hk/nbi-scheduler-intf-app/welcome
+</code></pre>
+<pre><code>Change to TAB - Waiver
+Click Stop All icon 
+</code></pre>
+<hr>
+<h1>Stop OALA Waiver Processes</h1>
+<ol>
+<li>Run below command</li>
+</ol>
+<pre><code>ssh pbrcadm@cdcpbr02
+crontab -e
+
+Disable the below crontab job
+# OALA monitor auto restart
+00,15,30,45  * * * *  ksh #/appl/pbrc/home/pbrcadm/script/oala_auto_restart_monitor.sh
+
+ssh nbiadm@nbipqlvmcprd61a
+crontab -e
+
+Disable the below crontab job
+# OALA monitor auto restart
+01,15,30,46 * * * * bash #/appl/nbi/home/nbiadm/script/oala_auto_restart_monitor_pg.sh
+</code></pre>
+<ol start="2">
+<li>Stop all processes</li>
+</ol>
+<pre><code>cdcpbr02:(pbrcadm) /appl/pbrc/home/pbrcadm/script&gt;ksh oala_stop_all.sh
+
+nbipqlvmcprd61a:(nbiadm) /appl/pbrc/home/nbiadm/script&gt;bash oala_stop_all_pg.sh
+</code></pre>
+<ol start="3">
+<li>Double check all process killed</li>
+</ol>
+<pre><code>cdcpbr02:(pbrcadm)/appl/pbrc/home/pbrcadm/script&gt;ps -ef|grep oala
+
+nbipqlvmcprd61a:(nbiadm)/appl/pbrc/home/nbiadm/script&gt;ps -ef|grep oala
+</code></pre>
+<p>newly updated on 23/11/2026</p>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-11">
+          <header class="task-header">
+            <span class="step-num">11</span>
+            <div>
+              <h3>Stop miniBAR senders OCP4 ****select max(id) from billing_schema.as_encounter**** &lt;--New step for performance of resume service</h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Keung</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: stop_minibar_senders_ocp4_select_max_id_from_billing_schema_as_encounter_new_step_for_performance_of_resume_service.md</h4>
+        <div class="procedure-content"><h1>Stop PBRCBAR Sender</h1>
+<hr>
+<ol>
+<li>Go to Scheduler (login with CORP ID)</li>
+</ol>
+<pre><code>https://pbrcbar-scheduler-intf-app-pbrc-prd-3.prdcld1.ha.org.hk/pbrcbar-scheduler-intf-app/welcome
+</code></pre>
+<ol start="2">
+<li>Go to TAB - <strong>PBRCBAR</strong> and <strong>STOP</strong> All Sender (exclude (last 2 jobs): PMI Enrich, PBRCBAR GCRS RIS Enrichment)</li>
+</ol>
+<pre><code>Sequence to stop sender is OTRS&gt;OBCIS&gt;LIS&gt;RIS&gt;GCRS&gt;OPAS&gt;PMI (**from bottom to top)
+</code></pre>
+<ol start="3">
+<li>After stopped minibar, record the last sent msg id of each interface
+Run the SQL in PBRC Production Database (Billing_schema)</li>
+</ol>
+<pre><code>select max(id) from billing_schema.as_encounter
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-12">
+          <header class="task-header">
+            <span class="step-num">12</span>
+            <div>
+              <h3>Disable PBRC Load Balancer (by redeploy)</h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: disable_pbrc_load_balancer_by_redeploy.md</h4>
+        <div class="procedure-content"><h1>Disable PBRC Load Balancer</h1>
+<hr>
+<p>Information</p>
+<pre><code>id: pbrcadm
+Magic Word : Gone for the admin console
+example 601Xxxx$$
+
+
+a) URL:
+for DC6: Primary NOW 
+http://wcdcpbrcmdt601:7002/console
+http://wcdcpbrcmdt602:7002/console
+http://wcdcpbrcmdt603:7002/console
+
+for DC7:   
+http://wcdcpbrcmdt701:7002/console
+http://wcdcpbrcmdt702:7002/console
+http://wcdcpbrcmdt703:7002/console
+</code></pre>
+<h2>Re-deploy lbHealthMon application</h2>
+<ol>
+<li>open \dc7shdns04b\ha5_PBRC\Migration\Weblogic\deployment\lbhealthMon</li>
+<li>update index.jsp, change  <body>SUCCESS</body> to  <body>HA5 Support</body></li>
+<li>copy index.jsp into lbHealthMon.ear &gt; webapp.war &gt; index.jsp</li>
+<li>Deployment -&gt; lock and edit -&gt; chick the checkbox of ibHealthMon -&gt; Update -&gt; Change Path -&gt; upload lbHealthMon.ear -&gt; Finish -&gt; activate change -&gt; release configuration</li>
+</ol>
+<blockquote>
+<p><em>Exception Case</em></p>
+<ul>
+<li>Sometime after click the [activate change], the action will load around 5 minutes, and encounter timeout fail, the lbHealthMon state will become [Start Deploying]</li>
+<li>to resolve this, go to [Environment] &gt; [Servers] &gt; [Control] &gt; Restart the  [PBRC_ManagedServer_1]</li>
+<li>After restart [PBRC_ManagedServer_1], go back to [Deployment], the [ibHealthMon] state will change to [New].</li>
+<li>Repeat the step ibHealthMon -&gt; Update -&gt;Finish&gt; activate change -&gt; release configuration</li>
+</ul>
+</blockquote>
+<p>b) Check load balancer status - should RED light
+for DC9:
+(new)</p>
+<pre><code>https://dc9-adc-bip03-mgmt.server.ha.org.hk/tmui/login.jsp?msgcode=1&amp;
+HA5_gst/Pbrcadm2k12
+Local Traffic ›› Pools : Pool List ›› sp_pbrcClientToWlsPrd_10169_dc6
+</code></pre>
+<p>for DC7:</p>
+<pre><code>https://dc7-adc-bip03-mgmt.server.ha.org.hk/xui/
+https://dc7-adc-bip04-mgmt.server.ha.org.hk/xui/
+HA5_gst (same pw)
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-13">
+          <header class="task-header">
+            <span class="step-num">13</span>
+            <div>
+              <h3>&nbsp;Disable all schedulers in application servers including the agent restart at 00:45</h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: disable_all_schedulers_in_application_servers_including_the_agent_restart_at_00_45.md</h4>
+        <div class="procedure-content"><h1>Disable ALL Scheduler in Windows Servers</h1>
+<hr>
+<ol>
+<li><p>Login <strong>WCDCPBRCMDT601-604 / WCDCPBRCMDT701-704</strong> (Primary Server) (CyberArk Account : winha5adm1 / winha5adm2)</p>
+</li>
+<li><p>Open cmd and <strong>run as administrator</strong> permission</p>
+</li>
+</ol>
+<pre><code>Run E:\Support\disable_task_scheduler.bat
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-14">
+          <header class="task-header">
+            <span class="step-num">14</span>
+            <div>
+              <h3>PayHA/Kiosk - Change to Maintenance Mode / Stop Managed servers (EAP) -  ALL -&gt; Maintenance mode</h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: payha_kiosk_change_to_maintenance_mode_stop_managed_servers_eap_all_maintenance_mode.md</h4>
+        <div class="procedure-content"><h1>PayHA / Kisok - Change to Maintenance Mode / Stop EAP - ALL -&gt; Maintenance Mode</h1>
+<hr>
+<h2>Bill Maintenance Mode - Pay HA</h2>
+<ol>
+<li>Login cyberark and search account PAYHAPRDDBSUP, service name: payhads1, remote machine: pbrc-payhads11-vip/pbrc-payhads12-vip
+Run the below sql</li>
+</ol>
+<pre><code>update hapay.payha_prop_config set value = &#39;Y&#39; where name = &#39;BILL_MAINTAIN&#39;;
+update hapay.payha_prop_config set value = &#39;Y&#39; where name = &#39;DRUG_MAINTAIN&#39;;
+commit;
+</code></pre>
+<p>BE REMINDED to COMMIT the update!!!!!!!!!!</p>
+<ol start="2">
+<li>Remote to PC CORP\PBRCUAT@pbrcdocker01 pwd: Uxxx@test2023</li>
+</ol>
+<pre><code>a. Open the software Insomnia
+b. Under Openshift folder. run Refresh DB Confg. 
+c. Record the hostname returned from previous step and  clear cookies. 
+d. repeat Step b &amp; c until two different host name is returned.
+</code></pre>
+<ol start="3">
+<li>Verify via Pay HA
+Login HA Go and access Pay HA App</li>
+</ol>
+<pre><code>Pop-up message &quot;Part of the payment service (Bill payment) is currently under
+maintenance. Related fees and charges are temporarily unavailable, Please try again
+later.&quot; OR &quot;部分繳費服務(賬單繳費) 現正進行維護，暫時未能顯示相關費用，請稍後再試。&quot; is
+shown and access Pay HA Landing and the 右下角 Inpatient/住院 ICON is dim &amp; disbaled
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-15">
+          <header class="task-header">
+            <span class="step-num">15</span>
+            <div>
+              <h3>Stop all PBRC WebLogic instances (skip IMM and stop IMM agent only)</h3>
+              <div class="task-meta">
+                <span class="badge badge-stop">stop</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: stop_all_pbrc_weblogic_instances_skip_imm_and_stop_imm_agent_only.md</h4>
+        <div class="procedure-content"><h1>Stop All PBRC Weblogic (SKIP IMM and STOP IMM AGENT ONLY)</h1>
+<hr>
+<ol>
+<li><p>STOP IMM AGENT in pbrc frontend</p>
+</li>
+<li><p>Go to Weblogic console (Primary Server)</p>
+</li>
+</ol>
+<pre><code>login using pbrcadm / [Server Number][magic]$$  
+(Server Number: 601/602/603/604/701/702/703/704 / Magic : Gone)
+
+http://wcdcpbrcmdt601:7002/console
+http://wcdcpbrcmdt602:7002/console
+http://wcdcpbrcmdt603:7002/console
+http://wcdcpbrcmdt604:7002/console
+
+
+http://wcdcpbrcmdt701:7002/console
+http://wcdcpbrcmdt702:7002/console
+http://wcdcpbrcmdt703:7002/console
+http://wcdcpbrcmdt704:7002/console
+
+</code></pre>
+<ol start="3">
+<li>Go to pbrc_domin -&gt; environment -&gt; server-&gt; control
+Check all <strong>except Admin Server</strong> and <strong>IMM</strong> and then click the <strong>Shutdown</strong> button with option <strong>force shutdown now</strong> .</li>
+</ol>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-16">
+          <header class="task-header">
+            <span class="step-num">16</span>
+            <div>
+              <h3>Housekeep of ECS checking log in PBRC</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Keung</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-17">
+          <header class="task-header">
+            <span class="step-num">17</span>
+            <div>
+              <h3>Reload GCRS RIS Standard Code Mapping</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Keung</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-18">
+          <header class="task-header">
+            <span class="step-num">18</span>
+            <div>
+              <h3>Reset bill running sequence</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc">Sample script to reset invoice running number:<br>a) log the last sequence before drop<br>select SEQ_ENTITY_NUMBER_GEN_INVF.nextval from dual<br><br>b) Update the sequence number<br>DROP SEQUENCE SEQ_ENTITY_NUMBER_GEN_INVF;<br>CREATE SEQUENCE "BILLING_SCHEMA"."SEQ_ENTITY_NUMBER_GEN_INVF" MINVALUE 0 MAXVALUE 999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 ORDER NOCYCLE ;<br><br>c) Checking<br>select SEQ_ENTITY_NUMBER_GEN_INVF.nextval from dual<br><br></p>
+          
+        </article>
+
+        <article class="task-card" id="task-19">
+          <header class="task-header">
+            <span class="step-num">19</span>
+            <div>
+              <h3>ASC deployment</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> ALL</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-20">
+          <header class="task-header">
+            <span class="step-num">20</span>
+            <div>
+              <h3>New service code</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> David YU</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-21">
+          <header class="task-header">
+            <span class="step-num">21</span>
+            <div>
+              <h3>Service code (billing rule) </h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Way CHAN</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-22">
+          <header class="task-header">
+            <span class="step-num">22</span>
+            <div>
+              <h3>Archive big table</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Steven</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-23">
+          <header class="task-header">
+            <span class="step-num">23</span>
+            <div>
+              <h3>Housekeep of database listener.log , alert.log (ONLINE)</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: housekeep_of_database_listener_log_alert_log_online.md</h4>
+        <div class="procedure-content"><h1>Housekeep Database listener.log and alert log</h1>
+<hr>
+<h2>Alert Log PBRC (Primary only)</h2>
+<pre><code>pbrcora@pbroraprd62a / pbrcora@pbroraprd82a
+cd $TRACELOG
+cp alert_PPBR0P11.log alert_PPBR0P11.log.20180610
+cat /dev/null &gt; alert_PPBR0P11.log
+
+pbrcora@pbroraprd62b / pbrcora@pbroraprd82b
+cd $TRACELOG
+cp alert_PPBR0P12.log alert_PPBR0P12.log.20180610
+cat /dev/null &gt; alert_PPBR0P12.log
+</code></pre>
+<hr>
+<h2>Listener Log Pay HA</h2>
+<pre><code>pbroraprd61a/b (Standby) pbroraprd81a/b (Primary) Housekeep Primary only
+
+[pbrcgrid@pbroraprd61a]/dbms/clusterware/r1220/grid_01/network/log&gt; cp listener_payhads1.log listener_payhads1.pbroraprd61a.log
+[pbrcgrid@pbroraprd61a]/dbms/clusterware/r1220/grid_01/network/log&gt; cat /dev/null &gt; listener_payhads1.log
+[pbrcgrid@pbroraprd61a]/dbms/clusterware/r1220/grid_01/network/log&gt; ls -latr
+total 54392
+drwxr-xr-x 14 pbrcgrid oinstall 4096 Nov 29 14:40 ..
+drwxr-xr-x 2 pbrcgrid oinstall 256 Jan 05 00:46 .
+-rw-r----- 1 pbrcgrid oinstall 27841799 Jan 05 00:46 listener_payhads1.pbroraprd61a.log
+-rw-r----- 1 pbrcgrid oinstall 0 Jan 05 00:47 listener_payhads1.log
+[pbrcgrid@pbroraprd61a]/dbms/clusterware/r1220/grid_01/network/log&gt;
+</code></pre>
+<hr>
+<h2>Alert Log PayHA</h2>
+<pre><code>pbroraprd61a/b (Standby) pbroraprd81a/b (Primary) *Housekeep Primary only*
+
+cd $TRACELOGPATH
+[pbrdba@pbroraprd61a]/dbms/clusterware/dump/diag/rdbms/payhasb2/PAYHASB21/trace&gt; cp alert_PAYHASB21.log alert_PAYHASB21.log.20220612
+[pbrdba@pbroraprd61a]/dbms/clusterware/dump/diag/rdbms/payhasb2/PAYHASB21/trace&gt; cat /dev/null &gt; alert_PAYHASB21.log
+
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-24">
+          <header class="task-header">
+            <span class="step-num">24</span>
+            <div>
+              <h3>Housekeeping of PO_RUN_HISTORY</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: housekeeping_of_po_run_history.md</h4>
+        <div class="procedure-content"><h1>Housekeep PO_RUN_HISTORY Table</h1>
+<hr>
+<ol>
+<li>Rename tables (<strong>REMEMBER to change the date YYMMDD</strong>)</li>
+</ol>
+<pre><code>ALTER TABLE BILLING_SCHEMA.PO_RUN_HISTORY_ITEMS RENAME TO PO_RUN_HISTORY_ITEMS_260906;
+alter table billing_schema.po_run_history rename to po_run_history_260906;
+</code></pre>
+<ol start="2">
+<li>Drop indexes and constraints (<strong>REMEMBER to change the date YYMMDD</strong>)
+DROP INDEX BILLING_SCHEMA.FK_PO_RUN_HISTORY;
+DROP INDEX BILLING_SCHEMA.HA_PO_RUN_HIST_ENT_ID_IDX;
+drop index billing_schema.po_rh_exec_success_idx;</li>
+</ol>
+<p>alter table billing_schema.PO_RUN_HISTORY_ITEMS_260906 drop constraint FK_PO_RUN_HISTORY;
+ALTER TABLE BILLING_SCHEMA.po_run_history_260906 DROP CONSTRAINT CHECK_ENTITY_TYPE;
+alter table billing_schema.po_run_history_260906 drop constraint CHECK_SUCCESSFUL;
+alter table billing_schema.po_run_history_260906 drop constraint PK_PO_RUN_HISTORY;</p>
+<ol start="3">
+<li>Create table PO_RUN_HISTORY</li>
+</ol>
+<pre><code>  CREATE TABLE &quot;BILLING_SCHEMA&quot;.&quot;PO_RUN_HISTORY&quot; 
+   (	&quot;ID&quot; NUMBER(15,0) NOT NULL DISABLE, 
+	&quot;EXECUTION_DATE_TIME&quot; TIMESTAMP (6) NOT NULL DISABLE, 
+	&quot;EXECUTION_SUCCESSFUL&quot; CHAR(1 CHAR) NOT NULL DISABLE, 
+	&quot;ENTITY_TYPE&quot; CHAR(1 CHAR) NOT NULL DISABLE, 
+	&quot;ENTITY_ID&quot; NUMBER(15,0) NOT NULL DISABLE, 
+	&quot;SCRIPT_TYPE&quot; CHAR(1 CHAR) NOT NULL DISABLE, 
+	&quot;ACTION_TYPE&quot; CHAR(1 CHAR) NOT NULL DISABLE, 
+	 CONSTRAINT &quot;CHECK_SUCCESSFUL&quot; CHECK (EXECUTION_SUCCESSFUL IN (&#39;T&#39;,&#39;F&#39;)) DISABLE, 
+	 CONSTRAINT &quot;CHECK_ENTITY_TYPE&quot; CHECK (ENTITY_TYPE IN (&#39;R&#39;,&#39;P&#39;,&#39;I&#39;,&#39;E&#39;, &#39;F&#39;)
+    ) DISABLE, 
+	 CONSTRAINT &quot;PK_PO_RUN_HISTORY&quot; PRIMARY KEY (&quot;ID&quot;)
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 BUFFER_POOL DEFAULT)
+  TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;  LOCAL
+ (PARTITION &quot;SYS_P1461&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1462&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1463&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1464&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1465&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1466&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1467&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1468&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1469&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1470&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1471&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1472&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1473&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1474&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1475&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1476&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1477&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1478&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1479&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1480&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1481&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1482&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1483&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1484&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1485&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1486&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1487&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1488&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1489&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1490&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1491&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1492&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1493&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1494&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1495&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1496&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1497&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1498&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1499&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1500&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1501&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1502&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1503&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1504&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1505&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1506&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1507&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1508&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1509&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1510&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1511&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1512&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1513&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1514&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1515&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1516&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1517&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1518&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1519&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1520&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1521&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1522&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1523&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;, 
+ PARTITION &quot;SYS_P1524&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot;)  ENABLE
+   ) PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 
+  STORAGE(
+  BUFFER_POOL DEFAULT)
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; 
+  PARTITION BY HASH (&quot;ID&quot;) 
+ (PARTITION &quot;SYS_P1461&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1462&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1463&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1464&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1465&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1466&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1467&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1468&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1469&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1470&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1471&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1472&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1473&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1474&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1475&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1476&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1477&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1478&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1479&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1480&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1481&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1482&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1483&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1484&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1485&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1486&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1487&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1488&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1489&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1490&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1491&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1492&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1493&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1494&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1495&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1496&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1497&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1498&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1499&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1500&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1501&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1502&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1503&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1504&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1505&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1506&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1507&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1508&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1509&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1510&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1511&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1512&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1513&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1514&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1515&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1516&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1517&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1518&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1519&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1520&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1521&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1522&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1523&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P1524&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;) ;
+   
+  CREATE INDEX &quot;BILLING_SCHEMA&quot;.&quot;PO_RH_EXEC_SUCCESS_IDX&quot; ON &quot;BILLING_SCHEMA&quot;.&quot;PO_RUN_HISTORY&quot; (&quot;EXECUTION_SUCCESSFUL&quot;) 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT)
+  TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot; ;
+ 
+  CREATE INDEX &quot;BILLING_SCHEMA&quot;.&quot;HA_PO_RUN_HIST_ENT_ID_IDX&quot; ON &quot;BILLING_SCHEMA&quot;.&quot;PO_RUN_HISTORY&quot; (&quot;ENTITY_ID&quot;) 
+  PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1 BUFFER_POOL DEFAULT)
+  TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot; ;  
+ 
+</code></pre>
+<ol start="4">
+<li>Create table PO_RUN_HISTORY_ITEMS</li>
+</ol>
+<pre><code>
+  CREATE TABLE &quot;BILLING_SCHEMA&quot;.&quot;PO_RUN_HISTORY_ITEMS&quot; 
+   (	&quot;ID&quot; NUMBER(15,0) NOT NULL ENABLE, 
+	&quot;RUN_HISTORY_ID&quot; NUMBER(15,0) NOT NULL ENABLE, 
+	&quot;STATUS_MESSAGE&quot; VARCHAR2(500 CHAR) NOT NULL ENABLE, 
+	&quot;STATUS_MESSAGE_DETAIL_FLAG&quot; CHAR(1 CHAR) NOT NULL ENABLE, 
+	&quot;STATUS_MESSAGE_DETAIL&quot; CLOB, 
+	 CONSTRAINT &quot;FK_PO_RUN_HISTORY&quot; FOREIGN KEY (&quot;RUN_HISTORY_ID&quot;)
+	  REFERENCES &quot;BILLING_SCHEMA&quot;.&quot;PO_RUN_HISTORY&quot; (&quot;ID&quot;) ENABLE
+   ) PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255 
+  STORAGE(
+  BUFFER_POOL DEFAULT)
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ENABLE STORAGE IN ROW CHUNK 8192 PCTVERSION 10
+  NOCACHE LOGGING 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  BUFFER_POOL DEFAULT)) 
+  PARTITION BY HASH (&quot;ID&quot;) 
+ (PARTITION &quot;SYS_P565&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P566&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P567&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P568&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P569&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P570&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P571&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P572&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P573&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P574&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P575&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P576&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P577&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P578&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P579&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P580&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P581&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P582&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P583&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P584&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P585&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P586&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P587&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P588&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P589&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P590&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P591&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P592&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P593&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P594&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P595&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P596&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P597&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P598&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P599&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P600&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P601&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P602&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P603&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P604&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P605&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P606&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P607&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P608&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P609&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P610&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P611&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P612&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P613&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P614&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P615&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P616&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P617&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P618&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P619&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P620&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P621&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P622&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P623&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P624&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P625&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P626&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P627&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P628&quot; 
+ LOB (&quot;STATUS_MESSAGE_DETAIL&quot;) STORE AS (
+  TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ) 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;) ;
+ 
+
+  CREATE INDEX &quot;BILLING_SCHEMA&quot;.&quot;FK_PO_RUN_HISTORY&quot; ON &quot;BILLING_SCHEMA&quot;.&quot;PO_RUN_HISTORY_ITEMS&quot; (&quot;RUN_HISTORY_ID&quot;) REVERSE 
+  PCTFREE 10 INITRANS 8 MAXTRANS 255 
+  STORAGE(INITIAL 65536 NEXT 1048576 MINEXTENTS 1 MAXEXTENTS 2147483645
+  BUFFER_POOL DEFAULT) LOCAL
+ (PARTITION &quot;SYS_P565&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P566&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P567&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P568&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P569&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P570&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P571&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P572&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P573&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P574&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P575&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P576&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P577&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P578&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P579&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P580&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P581&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P582&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P583&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P584&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P585&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P586&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P587&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P588&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P589&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P590&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P591&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P592&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P593&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P594&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P595&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P596&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P597&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P598&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P599&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P600&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P601&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P602&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P603&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P604&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P605&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P606&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P607&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P608&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P609&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P610&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P611&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P612&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P613&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P614&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P615&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P616&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P617&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P618&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P619&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P620&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P621&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P622&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P623&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P624&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P625&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P626&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P627&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;, 
+ PARTITION &quot;SYS_P628&quot; 
+   TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot;) ;
+
+ 
+</code></pre>
+<ol start="5">
+<li><p>grant access right
+GRANT SELECT ON BILLING_SCHEMA.PO_RUN_HISTORY TO HKHA;
+grant select on billing_schema.po_run_history_items to hkha;
+GRANT SELECT ON BILLING_SCHEMA.PO_RUN_HISTORY TO PHSSUP;
+GRANT SELECT ON BILLING_SCHEMA.PO_RUN_HISTORY_ITEMS TO PHSSUP;</p>
+</li>
+<li><p>Double check any TRIGGER need to be recompile</p>
+</li>
+</ol>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-25">
+          <header class="task-header">
+            <span class="step-num">25</span>
+            <div>
+              <h3>Dynamic table and billing rule validation (e.g. billing rule/ new hospital)- preload</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Way Chan</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-26">
+          <header class="task-header">
+            <span class="step-num">26</span>
+            <div>
+              <h3>Housekeeping of IMM Logging</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: housekeeping_of_imm_logging.md</h4>
+        <div class="procedure-content"><h1>Housekeep IMM Table</h1>
+<hr>
+<h2>Run the following command by PBRCPRDDBADM. (CyberArk Approval account)</h2>
+<ol>
+<li>Disable trigger for IMM_AFTER_INS and IMM_AFTER_DEL and</li>
+</ol>
+<p>Run the below command</p>
+<pre><code>begin sys.ARCHIVE_IMM_AFTER(&#39;240317&#39;); end;
+
+******remember to change the input param YYMMDD******
+</code></pre>
+<ol start="2">
+<li>Recompile and enable trigger for IMM_AFTER_INS and IMM_AFTER_DEL</li>
+</ol>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-27">
+          <header class="task-header">
+            <span class="step-num">27</span>
+            <div>
+              <h3>Housekeeping of PO_EVENT_QUEUE logging</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: housekeeping_of_po_event_queue_logging.md</h4>
+        <div class="procedure-content"><h1>Housekeep PO_EVENT_QUEUE table</h1>
+<p>Run the below script </p>
+<p><strong>Remember to change the date YYMMDD</strong> and <strong>Recompile Trigger</strong></p>
+<pre><code>--po_event_queue_after_delete
+alter table billing_schema.po_event_queue_after_delete rename to po_after_del_260906;
+
+drop index &quot;BILLING_SCHEMA&quot;.&quot;PO_EVT_Q_AFTER_DEL_DEL_TIME&quot;;
+
+
+
+CREATE TABLE &quot;BILLING_SCHEMA&quot;.&quot;PO_EVENT_QUEUE_AFTER_DELETE&quot; 
+ (	&quot;ID&quot; NUMBER(15,0) NOT NULL ENABLE, 
+&quot;ENTITY_TYPE&quot; VARCHAR2(1 CHAR) NOT NULL ENABLE, 
+&quot;ENTITY_ID&quot; NUMBER(15,0) NOT NULL ENABLE, 
+&quot;UPDATE_UID&quot; NUMBER(5,0) NOT NULL ENABLE, 
+&quot;EVENT_DATE_TIME&quot; TIMESTAMP (6) NOT NULL ENABLE, 
+&quot;ORIGIN_CODE&quot; VARCHAR2(20 CHAR), 
+&quot;QUEUE_ID&quot; VARCHAR2(30 CHAR), 
+&quot;DEL_TIME&quot; TIMESTAMP (6), 
+&quot;PRIORITY&quot; NUMBER(9,0)
+ ) 
+TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ;
+
+
+CREATE INDEX &quot;BILLING_SCHEMA&quot;.&quot;PO_EVT_Q_AFTER_DEL_DEL_TIME&quot; ON &quot;BILLING_SCHEMA&quot;.&quot;PO_EVENT_QUEUE_AFTER_DELETE&quot; (TRUNC(&quot;DEL_TIME&quot;)) 
+TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot; ;
+ 
+--po_event_queue_after_insert
+alter table billing_schema.po_event_queue_after_insert rename to po_after_ins_260906;
+
+drop index &quot;BILLING_SCHEMA&quot;.&quot;PO_EVT_Q_AFTER_INS_INS_TIME&quot;;
+
+CREATE TABLE &quot;BILLING_SCHEMA&quot;.&quot;PO_EVENT_QUEUE_AFTER_INSERT&quot; 
+ (	&quot;ID&quot; NUMBER(15,0) NOT NULL ENABLE, 
+&quot;ENTITY_TYPE&quot; VARCHAR2(1 CHAR) NOT NULL ENABLE, 
+&quot;ENTITY_ID&quot; NUMBER(15,0) NOT NULL ENABLE, 
+&quot;UPDATE_UID&quot; NUMBER(5,0) NOT NULL ENABLE, 
+&quot;EVENT_DATE_TIME&quot; TIMESTAMP (6) NOT NULL ENABLE, 
+&quot;ORIGIN_CODE&quot; VARCHAR2(20 CHAR), 
+&quot;QUEUE_ID&quot; VARCHAR2(30 CHAR), 
+&quot;INSERT_TIME&quot; TIMESTAMP (6), 
+&quot;PRIORITY&quot; NUMBER(9,0)
+ ) 
+TABLESPACE &quot;BILLING_SCHEMA_LARGE&quot; ;
+ 
+
+CREATE INDEX &quot;BILLING_SCHEMA&quot;.&quot;PO_EVT_Q_AFTER_INS_INS_TIME&quot; ON &quot;BILLING_SCHEMA&quot;.&quot;PO_EVENT_QUEUE_AFTER_INSERT&quot; (TRUNC(&quot;INSERT_TIME&quot;)) 
+TABLESPACE &quot;BILLING_SCHEMA_INDEX_LARGE&quot; ;
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-28">
+          <header class="task-header">
+            <span class="step-num">28</span>
+            <div>
+              <h3>Housekeeping of global audit&nbsp;</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: housekeeping_of_global_audit.md</h4>
+        <div class="procedure-content"><h1>Housekeep Global Audit</h1>
+<hr>
+<h2>Run the following command by  PBRCPRDDBADM. (CyberArk Approval account)</h2>
+<pre><code>begin sys.ARCHIVE_GLOBAL_AUDIT(&#39;240317&#39;); end;
+
+******remember to change the input param YYMMDD******
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-29">
+          <header class="task-header">
+            <span class="step-num">29</span>
+            <div>
+              <h3>Post-Archive script - Grant access right</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: post_archive_script_grant_access_right.md</h4>
+        <div class="procedure-content"><h1>Post Archive Script Grant Access Right</h1>
+<hr>
+<h2>Run following by PBRCPRDDBADM. (CyberArk Approval account)</h2>
+<pre><code>begin
+sys.archive_post_activity;
+end;
+/
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-30">
+          <header class="task-header">
+            <span class="step-num">30</span>
+            <div>
+              <h3>Restart and Housekeeping MIE</h3>
+              <div class="task-meta">
+                <span class="badge badge-apply-change">apply change</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> David YU</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-31">
+          <header class="task-header">
+            <span class="step-num">31</span>
+            <div>
+              <h3>Enable Application Services and check log (Need to restart IMM if DB switchover/restart) </h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: enable_application_services_and_check_log_need_to_restart_imm_if_db_switchover_restart_wait_for_brian_nbi_resume_and_restart_nbi_pod.md</h4>
+        <div class="procedure-content"><h1>Start All PBRC Weblogic (SKIP IMM and START IMM AGENT ONLY)</h1>
+<hr>
+<ol>
+<li>Go to Weblogic console (Primary Server)</li>
+</ol>
+<pre><code>login using pbrcadm / [Server Number][magic]$$  
+(Server Number: 601/602/603/604/701/702/703/704 / Magic : Gone)
+
+http://wcdcpbrcmdt601:7002/console
+http://wcdcpbrcmdt602:7002/console
+http://wcdcpbrcmdt603:7002/console
+http://wcdcpbrcmdt604:7002/console
+
+
+http://wcdcpbrcmdt701:7002/console
+http://wcdcpbrcmdt702:7002/console
+http://wcdcpbrcmdt703:7002/console
+http://wcdcpbrcmdt704:7002/console
+
+</code></pre>
+<ol start="2">
+<li><p>Go to pbrc_domin -&gt; environment -&gt; server-&gt; control
+Check all <strong>except Admin Server</strong> and <strong>IMM</strong> and then click the <strong>START</strong> button </p>
+</li>
+<li><p>START IMM AGENT in pbrc frontend</p>
+</li>
+</ol>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-32">
+          <header class="task-header">
+            <span class="step-num">32</span>
+            <div>
+              <h3>Release / start  OCP4 miniBAR sender ( ***Prerequisite***:&nbsp; ) </h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Keung</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: release_start_ocp4_minibar_sender_prerequisite.md</h4>
+        <div class="procedure-content"><h1>Resume PBRCBAR Sender Step by Step</h1>
+<hr>
+<ol>
+<li>Go to PBRCBAR Scheduler</li>
+</ol>
+<pre><code>https://pbrcbar-scheduler-intf-app-pbrc-prd-3.prdcld1.ha.org.hk/pbrcbar-scheduler-intf-app/welcome
+</code></pre>
+<ol start="2">
+<li><p>Start the PMI Sender for <strong>HKW</strong> first</p>
+</li>
+<li><p>Go to Sybase NBI 
+Run below</p>
+</li>
+</ol>
+<pre><code>use pbrc_nbi
+go
+declare @check_date datetime
+select @check_date = convert(char(8),getdate(),112)
+set forceplan on
+select hospital_code , case_type, count(1)
+from pbrc_nbi..transaction_log l (index idx1) , pbrc_nbi..hospital_codes h
+where l.hospital_code = h.hospital_cde
+and l.system_dtm &gt;= @check_date
+and l.type in (&#39;100&#39;,&#39;300&#39;)
+and l.case_type in (&#39;I&#39;,&#39;A&#39;)
+and h.cluster_cde = &#39;HKW&#39; -- (&#39;QMH&#39;,&#39;DKC&#39;,&#39;GH&#39;,&#39;TYH&#39;,&#39;TWH&#39;,&#39;FYK&#39;,&#39;ML&#39;)
+--and h.cluster_cde = &#39;HKE&#39; -- (&#39;PYN&#39;,&#39;RH&#39;,&#39;CHC&#39;,&#39;TWE&#39;,&#39;SJH&#39;)
+--and h.cluster_cde = &#39;KLE&#39; -- (&#39;TKO&#39;,&#39;UCH&#39;,&#39;HHH&#39;)
+--and h.cluster_cde = &#39;KLC&#39; -- (&#39;QEH&#39;,&#39;BH&#39;,&#39;KH&#39;,&#39;HKE&#39;)
+--and h.cluster_cde = &#39;KLW&#39; -- (&#39;KWH&#39;,&#39;OLM&#39;,&#39;PMH&#39;,&#39;NLT&#39;,&#39;CMC&#39;,&#39;WTS&#39;,&#39;YCH&#39;)
+--and h.cluster_cde = &#39;NTE&#39; -- (&#39;AHN&#39;,&#39;BBH&#39;,&#39;CHS&#39;,&#39;PWH&#39;,&#39;SH&#39;,&#39;TPH&#39;,&#39;BBH&#39;,&#39;NDH&#39;)
+--and h.cluster_cde = &#39;NTW&#39; -- (&#39;TMH&#39;,&#39;POH&#39;,&#39;CPH&#39;)
+and l.adm_dtm &gt;= @check_date
+group by l.hospital_code , l.case_type
+order by l.hospital_code, l.case_type
+</code></pre>
+<ol start="4">
+<li>Go to PBRC Oracle (Replace the value 
+(select max(id) - 100000 from BILLING_SCHEMA.as_encounter)  which we get during stop)
+Run below</li>
+</ol>
+<pre><code>select o.code,
+case when encounter_type_id = 1 then &#39;IP&#39; when encounter_type_id = 3 then &#39;AE&#39; end as case_type,
+count(*) from BILLING_SCHEMA.as_encounter e, BILLING_SCHEMA.os_organisation o
+where e.organisational_id = o.id
+and e.start_date_time &gt;= TRUNC (SYSDATE)
+and e.encounter_type_id in ( 1 , 3 )
+and e.encounter_number not like &#39;%-FC00B%&#39;
+and e.encounter_number not like &#39;%-F14%&#39;
+and o.code in (&#39;QMH&#39;,&#39;DKC&#39;,&#39;GH&#39;,&#39;TYH&#39;,&#39;TWH&#39;,&#39;FYK&#39;,&#39;ML&#39;)
+--and o.code in (&#39;PYN&#39;,&#39;RH&#39;,&#39;CHC&#39;,&#39;TWE&#39;,&#39;SJH&#39;)
+--and o.code in (&#39;TKO&#39;,&#39;UCH&#39;,&#39;HHH&#39;)
+--and o.code in (&#39;QEH&#39;,&#39;BH&#39;,&#39;KH&#39;,&#39;HKE&#39;)
+--and o.code in (&#39;KWH&#39;,&#39;OLM&#39;,&#39;PMH&#39;,&#39;NLT&#39;,&#39;CMC&#39;,&#39;WTS&#39;,&#39;YCH&#39;)
+--and o.code in (&#39;AHN&#39;,&#39;BBH&#39;,&#39;CHS&#39;,&#39;PWH&#39;,&#39;SH&#39;,&#39;TPH&#39;,&#39;BBH&#39;,&#39;NDH&#39;)
+--and o.code in (&#39;TMH&#39;,&#39;POH&#39;,&#39;CPH&#39;)
+and e.id &gt;= (select max(id) - 100000 from BILLING_SCHEMA.as_encounter)
+group by o.code, encounter_type_id
+order by o.code,case_type;
+</code></pre>
+<ol start="5">
+<li><p>If the value of step 3 and step 4 is the same then we can resume all other Sender</p>
+</li>
+<li><p>Resume all miniBAR sender from Top to Bottom except (GCRS/LIS/RIS of HKE/KEC/NTW)</p>
+</li>
+</ol>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-33">
+          <header class="task-header">
+            <span class="step-num">33</span>
+            <div>
+              <h3>enable Pay HA and Kiosk after pbrc_gateway resumed</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Leo</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: enable_pay_ha_and_kiosk_after_pbrc_gateway_resumed.md</h4>
+        <div class="procedure-content"><p>Bill Maintenance Mode
+Pay HA</p>
+<ol>
+<li>Login cyberark and search account PAYHAPRDDBSUP, service name: payhads1, remote machine: pbrc-payhads11-vip/pbrc-payhads12-vip</li>
+</ol>
+<pre><code>update hapay.payha_prop_config set value = &#39;N&#39; where name = &#39;BILL_MAINTAIN&#39;;
+update hapay.payha_prop_config set value = &#39;N&#39; where name = &#39;DRUG_MAINTAIN&#39;;
+commit;
+BE REMINDED to COMMIT the update!!!!!!!!!!
+</code></pre>
+<ol start="2">
+<li><p>Remote to PC CORP\PBRCUAT@pbrcdocker01 pwd: Uxxx@test2023
+a. Open the software Insomnia
+b. Under Openshift folder. Run Refresh DB Confg. 
+c. Record the hostname returned from previous step and  clear cookies. 
+d. repeat Step b &amp; c until two different host name is returned.</p>
+</li>
+<li><p>Verify via Pay HA
+Login HA Go and access Pay HA App
+See no pop-up show and access Pay HA Landing and the 右下角 Inpatient/住院 ICON is not dim/disbaled</p>
+</li>
+</ol>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-34">
+          <header class="task-header">
+            <span class="step-num">34</span>
+            <div>
+              <h3>Manual trigger day end assessment list&nbsp;</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Keung</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: manual_trigger_day_end_assessment_list.md</h4>
+        <div class="procedure-content"><h1>Manual Trigger Dayend Assessment List</h1>
+<ol>
+<li>Clear the control table</li>
+</ol>
+<pre><code>select * from job_assessment_list_ctl
+where start_dtm &gt;= trunc(sysdate)
+</code></pre>
+<p>--double check if there is any record (with start_dtm &gt;= today ) which will stop the catch up process</p>
+<pre><code>select * from job_assessment_list_ctl
+order by start_dtm
+</code></pre>
+<hr>
+<ol start="2">
+<li>Backup before image</li>
+</ol>
+<pre><code>insert into billing_schema.po_assessment_catchup_hist
+select systimestamp log_date, a.* from billing_schema.po_assessment_list_members a
+;
+Commit;
+</code></pre>
+<ol start="3">
+<li>Run the catch up process and then enable scheduler</li>
+</ol>
+<pre><code>-- ***** Login as billing_schema*****
+select systimestamp from dual;
+exec PKG_ASSESSMENT_LIST.CATCH_UP_ASSESSMENT_LIST(sysdate);
+select systimestamp from dual;
+</code></pre>
+<p>--double check if there is any different with the backup image</p>
+<pre><code>select a.*, b.active new_status from billing_schema.qrtz_cron_triggers_status_hist a, billing_schema.qrtz_cron_triggers_status b
+where trunc(log_date) = trunc(sysdate)
+and a.trigger_name = b.trigger_name
+and a.job_name = b.job_name
+and a.active &lt;&gt; b.active;
+</code></pre>
+<pre><code>select count(1), queue_id from BILLING_SCHEMA.PO_EVENT_QUEUE group by queue_id order by count(1) desc;
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-35">
+          <header class="task-header">
+            <span class="step-num">35</span>
+            <div>
+              <h3>Monitor Error Count from WEBLOGIC log</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Keung</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-36">
+          <header class="task-header">
+            <span class="step-num">36</span>
+            <div>
+              <h3>Enable load balancer&nbsp;</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: enable_load_balancer.md</h4>
+        <div class="procedure-content"><h1>Enable Load Balancer</h1>
+<p>Information </p>
+<pre><code>--http://wcdcpbrcmdt601:7002/console
+--http://wcdcpbrcmdt602:7002/console
+--http://wcdcpbrcmdt603:7002/console
+http://wcdcpbrcmdt701:7002/console--
+http://wcdcpbrcmdt702:7002/console--
+http://wcdcpbrcmdt703:7002/console--
+</code></pre>
+<hr>
+<p>Re-deploy lbHealthMon application</p>
+<ol>
+<li>open \dc7shdns04b.corp.ha.org.hk\HA5_PBRC\Migration\Weblogic\deployment\lbhealthMon</li>
+<li>update index.jsp, change  <body>HA5 Support</body> to  <body>SUCCESS</body></li>
+<li>copy index.jsp into lbHealthMon.ear &gt; webapp.war &gt; index.jsp</li>
+<li>Deployment -&gt; lock and edit -&gt; chick the checkbox of ibHealthMon -&gt; Update -&gt; Change Path -&gt; upload lbHealthMon.ear -&gt; Finish -&gt; activate change -&gt; release configuration</li>
+</ol>
+<hr>
+<p>Check load balancer status -&gt;Green light
+Login: HA5_gst/Pbrcadm2k12
+for DC9:
+ADC: <a href="https://dc9-adc-bip03-mgmt.server.ha.org.hk/tmui/login.jsp?msgcode=1&">https://dc9-adc-bip03-mgmt.server.ha.org.hk/tmui/login.jsp?msgcode=1&amp;</a></p>
+<p>for DC7
+ADC: dc7-adc-bip03 (DC7): <a href="https://dc7-adc-bip03-mgmt.server.ha.org.hk/">https://dc7-adc-bip03-mgmt.server.ha.org.hk/</a>
+ADC: dc7-adc-bip04 (DC7): <a href="https://dc7-adc-bip04-mgmt.server.ha.org.hk/">https://dc7-adc-bip04-mgmt.server.ha.org.hk/</a></p>
+<ul>
+<li>Local Traffic ›› Pools : Pool List ›› sp_pbrcClientToWlsPrd_10169_dc7
+after switchover DC7 is standby, DC9 is PRIMARY</li>
+</ul>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-37">
+          <header class="task-header">
+            <span class="step-num">37</span>
+            <div>
+              <h3>Start O/S balance checking for NBI@cdcpbr02 and NBI Cloud O/S</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: start_o_s_balance_checking_for_nbi_cdcpbr02_and_nbi_cloud_o_s.md</h4>
+        <div class="procedure-content"><hr>
+<p>OS Balance (Turn ON NB1 CLOUD O/S): (Refer Note 2 for detail)
+Use CorpDev A/C to get token</p>
+<pre><code>https://nbi-scheduler-intf-app-pbrc-dev-3.tstcld1.ha.org.hk/nbi-scheduler-intf-app/selftokenlogon
+</code></pre>
+<pre><code>Postman Header Parameter
+Authorization: [selftoken get from above]
+appName: selftoken
+userName: selftoken
+</code></pre>
+<p>Use Postman to Turn ON  NBI Cloud O/S  for both Primary and Secondary sites</p>
+<pre><code>https://nbi-src-intf-wss-pbrc-prd-3.prdcld91.server.ha.org.hk/nbi-src-intf-wss/pbrcNbiNoNonEmergencyCheckEnable
+https://nbi-src-intf-wss-pbrc-prd-3.prdcld71.server.ha.org.hk/nbi-src-intf-wss/pbrcNbiNoNonEmergencyCheckEnable
+</code></pre>
+<p>Use Postman to verfication status if Turn ON</p>
+<pre><code>https://nbi-src-intf-wss-pbrc-prd-3.prdcld91.server.ha.org.hk/nbi-src-intf-wss/pbrcNbiNoNonEmergencyCheckStatus
+https://nbi-src-intf-wss-pbrc-prd-3.prdcld71.server.ha.org.hk/nbi-src-intf-wss/pbrcNbiNoNonEmergencyCheckStatus
+</code></pre>
+<pre><code>Return should be
+{    &quot;oSAmount&quot;: null,
+    &quot;actionCode&quot;: &quot;00&quot;,
+    &quot;returnMessage&quot;: &quot;true&quot; }
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-38">
+          <header class="task-header">
+            <span class="step-num">38</span>
+            <div>
+              <h3>Start NBI Scheduler at NBI Cloud Scheduler</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: start_nbi_scheduler_at_nbi_cloud_scheduler.md</h4>
+        <div class="procedure-content"><h1>Start NBI Scheduler</h1>
+<p>NBI Cloud Scheduler: </p>
+<pre><code>https://nbi-scheduler-intf-app-pbrc-prd-3.prdcld1.ha.org.hk/nbi-scheduler-intf-app/welcome
+</code></pre>
+<p>Select 3 TAB - NBI/Waiver/IMM/PASDHPWard/PASDHPEIS/PASDHPTxn  Each tab Press ON  for ALL</p>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-39">
+          <header class="task-header">
+            <span class="step-num">39</span>
+            <div>
+              <h3>Start  XlogPBRC &amp; OALA Waiver processes (EAP Cloud)</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: start_xlogpbrc_oala_waiver_processes_eap_cloud.md</h4>
+        <div class="procedure-content"><h1>Start Xlog PBRC OALA Waiver Processes</h1>
+<pre><code>Login to cdcpbr02
+cd /appl/pbrc/home/pbrcadm/xlogPBRC/prd
+nohup ksh startall_xlogPBRC.sh &amp;
+</code></pre>
+<hr>
+<p>Waiver Scheduler: (Using NBI EAP Cloud <Waiver tab> )</p>
+<pre><code>https://nbi-scheduler-intf-app-pbrc-prd-3.prdcld1.ha.org.hk/nbi-scheduler-intf-app/welcome
+</code></pre>
+<h2>Select TAB - Waiver
+Click Start All Icon</h2>
+<p>For OALA waiver process</p>
+<ol>
+<li>Start OALA UNIX process</li>
+</ol>
+<pre><code>Login to cdcpbr02
+cdcpbr02:(pbrcadm) /appl/pbrc/home/pbrcadm/script&gt;ksh oala_auto_restart_monitor.sh
+
+Login to nbipqlvmcprd61a
+nbipqlvmcprd61a:(nbiadm) /appl/pbrc/home/nbiadm/script&gt;bash oala_auto_restart_monitor_pg.sh
+</code></pre>
+<ol start="2">
+<li>Double check the following processes are running (5 for online and 10 for dayend)</li>
+</ol>
+<pre><code>cdcpbr02:(pbrcadm) /appl/pbrc/home/pbrcadm/script&gt;ps -ef | grep oala
+
+pbrcadm 44761442        1   0 00:15:01      -  0:03 ksh /appl/pbrc/home/pbrcadm/script/oala_nbi_insert_swd_waiver.sh NB1
+
+nbipqlvmcprd61a:(nbiadm) /appl/pbrc/home/nbiadm/script&gt;ps -ef | grep oala
+
+nbiadm   23576     1  0 00:15 ?        00:00:04 bash /appl/nbi/home/nbiadm/script/oala_nbi_insert_swd_waiver_pg.sh NBI
+nbiadm   25192     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_online_pg.sh 1
+nbiadm   25193     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_online_pg.sh 2
+nbiadm   25194     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_online_pg.sh 3
+nbiadm   25195     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_online_pg.sh 4
+nbiadm   25196     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_online_pg.sh 5
+nbiadm   25270     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 1
+nbiadm   25271     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 2
+nbiadm   25272     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 3
+nbiadm   25273     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 4
+nbiadm   25274     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 5
+nbiadm   25275     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 6
+nbiadm   25276     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 7
+nbiadm   25277     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 8
+nbiadm   25278     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 9
+nbiadm   25279     1  0 00:15 ?        00:00:01 bash /appl/nbi/home/nbiadm/script/oala_trigger_wf_dayend_pg.sh 10
+</code></pre>
+<p>3.  Enable the auto restart monitor in cdcpbr02 and nbipqlvmcprd61a crontab job</p>
+<pre><code>#OALA monitor auto restart
+cdcpbr02:(pbrcadm) /appl/pbrc/home/pbrcadm/script&gt;
+00,15,30,45  * * * *  ksh /appl/pbrc/home/pbrcadm/script/oala_auto_restart_monitor.sh
+
+nbipqlvmcprd61a:(nbiadm) /appl/pbrc/home/nbiadm/script&gt;
+01,15,30,46 * * * * bash /appl/nbi/home/nbiadm/script/oala_auto_restart_monitor_pg.sh
+</code></pre>
+<p>Last updated on 8/12/2026</p>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-40">
+          <header class="task-header">
+            <span class="step-num">40</span>
+            <div>
+              <h3>Enable all scheduled tasks in each App Server including agent restart at 00:45</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: enable_all_scheduled_tasks_in_each_app_server_including_agent_restart_at_00_45.md</h4>
+        <div class="procedure-content"><h1>Enable ALL Scheduler in Windows Servers</h1>
+<hr>
+<ol>
+<li><p>Login <strong>WCDCPBRCMDT601-604 / WCDCPBRCMDT701-704</strong> (Primary Server) (CyberArk Account : winha5adm1 / winha5adm2)</p>
+</li>
+<li><p>Open cmd and <strong>run as administrator</strong> permission</p>
+</li>
+</ol>
+<pre><code>Run E:\Support\enable_task_scheduler.bat
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-41">
+          <header class="task-header">
+            <span class="step-num">41</span>
+            <div>
+              <h3>Enable global audit (need to manual run GATHER_GLOBAL_AUDIT_NO_PARSING if resume after 3am)</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc">wait for Steven</p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: enable_global_audit_need_to_manual_run_gather_global_audit_no_parsing_if_resume_after_3am.md</h4>
+        <div class="procedure-content"><h1>Enable Global Audit</h1>
+<pre><code>ssh pbrcadm@cdcpbr02
+cd script
+ksh enable_global_audit.sh
+</code></pre>
+<pre><code>result
+PL/SQL procedure successfully completed.
+PL/SQL procedure successfully completed.
+PL/SQL procedure successfully completed.
+PL/SQL procedure successfully completed.
+PL/SQL procedure successfully completed.
+JOB_NAME                                                                            ENABLED
+----------------------------------------                                            ----------
+GATHER_GLOBAL_AUDIT_NO_PARSING                                                      TRUE
+GLOBAL_AUDIT_CONVERT_03                                                             TRUE
+GLOBAL_AUDIT_CONVERT_02                                                             TRUE
+GLOBAL_AUDIT_CONVERT_01                                                             TRUE
+GLOBAL_AUDIT_PARSE                                                                  TRUE
+</code></pre>
+<p>If after 3:00 am 
+Manual run</p>
+<pre><code>begin
+dbms_scheduler.run_job(&#39;GATHER_GLOBAL_AUDIT_NO_PARSING&#39;);
+end;
+/
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-42">
+          <header class="task-header">
+            <span class="step-num">42</span>
+            <div>
+              <h3>Enable Waiver Monitoring</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Gary </span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+      <section class="procedure-block">
+        <h4>Procedure: enable_waiver_monitoring.md</h4>
+        <div class="procedure-content"><h1>Enable Waiver Monitoring</h1>
+<pre><code>Un-Comment the crontab job in nbiadm@nbipqlvmcprd61a
+* * * * * bash /appl/nbi/home/nbiadm/script/common_monitor_ext.sh B_SWD
+</code></pre>
+</div>
+      </section>
+        </article>
+
+        <article class="task-card" id="task-43">
+          <header class="task-header">
+            <span class="step-num">43</span>
+            <div>
+              <h3>Monitor Error Count from WEBLOGIC log</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Simon FUNG</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-44">
+          <header class="task-header">
+            <span class="step-num">44</span>
+            <div>
+              <h3>Verification</h3>
+              <div class="task-meta">
+                <span class="badge badge-post-check">post-check</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Simon FUNG</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-45">
+          <header class="task-header">
+            <span class="step-num">45</span>
+            <div>
+              <h3>Post validation for this release:</h3>
+              <div class="task-meta">
+                <span class="badge badge-post-check">post-check</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> Simon FUNG</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+
+        <article class="task-card" id="task-46">
+          <header class="task-header">
+            <span class="step-num">46</span>
+            <div>
+              <h3>Housekeep the report server excel/zip file and weblogic servers</h3>
+              <div class="task-meta">
+                <span class="badge badge-resume">resume</span>
+                <span class="meta-item"><strong>Time:</strong> —</span>
+                <span class="meta-item"><strong>By:</strong> David YU</span>
+              </div>
+            </div>
+          </header>
+          <p class="task-desc"></p>
+          
+        </article>
+  </main>
+  <footer class="footer">
+    Generated by PDST (PBRC Downtime Step Template) — 12/11/2026, 4:36:55 PM
+  </footer>
+</body>
+</html>

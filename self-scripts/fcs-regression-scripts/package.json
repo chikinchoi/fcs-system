@@ -1,0 +1,9 @@
+{
+  "name": "fcs-regression-scripts",
+  "private": true,
+  "devDependencies": {
+    "pixelmatch": "^4.0.2",
+    "playwright": "^1.66.0",
+    "pngjs": "^7.0.0"
+  }
+}

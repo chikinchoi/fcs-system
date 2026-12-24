@@ -1,0 +1,3228 @@
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:02 2026
+***
+*** Run F6 for ABC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.ABC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:02 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:03 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:03 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 725
+
+Table FCS.TMP_FC_F6_DATA:
+  725 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:04 2026
+*** Total Count from New FILE : 725 TABLE : 725
+*** Processing ....for  ABC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:05 2026
+*** Batch no = 818731
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 725
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:07 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:07 2026
+***
+*** Run F6 for AHN in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.AHN
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:07 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:09 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:09 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5466
+
+Table FCS.TMP_FC_F6_DATA:
+  5466 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:09 2026
+*** Total Count from New FILE : 5466 TABLE : 5466
+*** Processing ....for  AHN  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:11 2026
+*** Batch no = 818732
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 5466
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:13 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:13 2026
+***
+*** Run F6 for AJC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.AJC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:13 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:14 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:14 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1677
+
+Table FCS.TMP_FC_F6_DATA:
+  1677 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:15 2026
+*** Total Count from New FILE : 1677 TABLE : 1677
+*** Processing ....for  AJC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:16 2026
+*** Batch no = 818733
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1677
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:18 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:19 2026
+***
+*** Run F6 for ALC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.ALC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:19 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:20 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:20 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 567
+
+Table FCS.TMP_FC_F6_DATA:
+  567 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:20 2026
+*** Total Count from New FILE : 567 TABLE : 567
+*** Processing ....for  ALC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:21 2026
+*** Batch no = 818734
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 567
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:24 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:24 2026
+***
+*** Run F6 for BH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.BH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:24 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:25 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:25 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1128
+
+Table FCS.TMP_FC_F6_DATA:
+  1128 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:25 2026
+*** Total Count from New FILE : 1128 TABLE : 1128
+*** Processing ....for  BH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:26 2026
+*** Batch no = 818735
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1128
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:29 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:29 2026
+***
+*** Run F6 for CDC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.CDC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:29 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:30 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:30 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 431
+
+Table FCS.TMP_FC_F6_DATA:
+  431 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:30 2026
+*** Total Count from New FILE : 431 TABLE : 431
+*** Processing ....for  CDC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:32 2026
+*** Batch no = 818736
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 431
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:34 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:34 2026
+***
+*** Run F6 for CKC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.CKC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:34 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:35 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:35 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1293
+
+Table FCS.TMP_FC_F6_DATA:
+  1293 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:36 2026
+*** Total Count from New FILE : 1293 TABLE : 1293
+*** Processing ....for  CKC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:37 2026
+*** Batch no = 818737
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1293
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:39 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:39 2026
+***
+*** Run F6 for CMC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.CMC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:39 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:41 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:41 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5289
+
+Table FCS.TMP_FC_F6_DATA:
+  5289 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:41 2026
+*** Total Count from New FILE : 5289 TABLE : 5289
+*** Processing ....for  CMC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:43 2026
+*** Batch no = 818738
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 5289
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:45 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:45 2026
+***
+*** Run F6 for CPH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.CPH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:45 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:46 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:46 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2262
+
+Table FCS.TMP_FC_F6_DATA:
+  2262 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:47 2026
+*** Total Count from New FILE : 2262 TABLE : 2262
+*** Processing ....for  CPH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:48 2026
+*** Batch no = 818739
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 2262
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:50 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:50 2026
+***
+*** Run F6 for DKH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.DKH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:50 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:52 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:52 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 32
+
+Table FCS.TMP_FC_F6_DATA:
+  32 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:52 2026
+*** Total Count from New FILE : 32 TABLE : 32
+*** Processing ....for  DKH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:53 2026
+*** Batch no = 818740
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 32
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:00:56 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:00:56 2026
+***
+*** Run F6 for EKS in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.EKS
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:00:56 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:00:57 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:00:57 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 558
+
+Table FCS.TMP_FC_F6_DATA:
+  558 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:00:57 2026
+*** Total Count from New FILE : 558 TABLE : 558
+*** Processing ....for  EKS  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:00:58 2026
+*** Batch no = 818741
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 558
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:01 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:01 2026
+***
+*** Run F6 for FYK in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.FYK
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:01 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:02 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:02 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1073
+
+Table FCS.TMP_FC_F6_DATA:
+  1073 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:03 2026
+*** Total Count from New FILE : 1073 TABLE : 1073
+*** Processing ....for  FYK  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:04 2026
+*** Batch no = 818742
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1073
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:06 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:06 2026
+***
+*** Run F6 for GH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.GH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:06 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:08 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:08 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1388
+
+Table FCS.TMP_FC_F6_DATA:
+  1388 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:08 2026
+*** Total Count from New FILE : 1388 TABLE : 1388
+*** Processing ....for  GH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:09 2026
+*** Batch no = 818743
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1388
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:11 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:12 2026
+***
+*** Run F6 for HCH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.HCH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:12 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:13 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:13 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 287
+
+Table FCS.TMP_FC_F6_DATA:
+  287 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:13 2026
+*** Total Count from New FILE : 287 TABLE : 287
+*** Processing ....for  HCH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:14 2026
+*** Batch no = 818744
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 287
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:17 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:17 2026
+***
+*** Run F6 for HHC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.HHC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:17 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:18 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:18 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 674
+
+Table FCS.TMP_FC_F6_DATA:
+  674 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:18 2026
+*** Total Count from New FILE : 674 TABLE : 674
+*** Processing ....for  HHC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:19 2026
+*** Batch no = 818745
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 674
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:22 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:22 2026
+***
+*** Run F6 for HHH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.HHH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:22 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:23 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:23 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 422
+
+Table FCS.TMP_FC_F6_DATA:
+  422 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:23 2026
+*** Total Count from New FILE : 422 TABLE : 422
+*** Processing ....for  HHH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:25 2026
+*** Batch no = 818746
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 422
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:27 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:27 2026
+***
+*** Run F6 for HKE in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.HKE
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:27 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:28 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:28 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1319
+
+Table FCS.TMP_FC_F6_DATA:
+  1319 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:29 2026
+*** Total Count from New FILE : 1319 TABLE : 1319
+*** Processing ....for  HKE  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:30 2026
+*** Batch no = 818747
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1319
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:32 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:32 2026
+***
+*** Run F6 for KCH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.KCH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:32 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:34 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:34 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 2789
+
+Table FCS.TMP_FC_F6_DATA:
+  2789 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:34 2026
+*** Total Count from New FILE : 2789 TABLE : 2789
+*** Processing ....for  KCH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:35 2026
+*** Batch no = 818748
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 2789
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:38 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:38 2026
+***
+*** Run F6 for KH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.KH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:38 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:39 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:39 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1598
+
+Table FCS.TMP_FC_F6_DATA:
+  1598 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:39 2026
+*** Total Count from New FILE : 1598 TABLE : 1598
+*** Processing ....for  KH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:40 2026
+*** Batch no = 818749
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1598
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:43 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:43 2026
+***
+*** Run F6 for KJC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.KJC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:43 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:44 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:44 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 224
+
+Table FCS.TMP_FC_F6_DATA:
+  224 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:44 2026
+*** Total Count from New FILE : 224 TABLE : 224
+*** Processing ....for  KJC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:46 2026
+*** Batch no = 818750
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 224
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:48 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:48 2026
+***
+*** Run F6 for KTC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.KTC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:48 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:49 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:49 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 116
+
+Table FCS.TMP_FC_F6_DATA:
+  116 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:50 2026
+*** Total Count from New FILE : 116 TABLE : 116
+*** Processing ....for  KTC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:51 2026
+*** Batch no = 818751
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 116
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:53 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:53 2026
+***
+*** Run F6 for KTH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.KTH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:53 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:01:55 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:01:55 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3635
+
+Table FCS.TMP_FC_F6_DATA:
+  3635 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:01:55 2026
+*** Total Count from New FILE : 3635 TABLE : 3635
+*** Processing ....for  KTH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:01:56 2026
+*** Batch no = 818752
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 3635
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:01:59 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:01:59 2026
+***
+*** Run F6 for KWH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.KWH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:01:59 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:00 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:00 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5500
+Commit point reached - logical record count 5750
+Commit point reached - logical record count 6000
+Commit point reached - logical record count 6019
+
+Table FCS.TMP_FC_F6_DATA:
+  6019 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:01 2026
+*** Total Count from New FILE : 6019 TABLE : 6019
+*** Processing ....for  KWH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:02 2026
+*** Batch no = 818753
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 6019
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:04 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:04 2026
+***
+*** Run F6 for LKK in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.LKK
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:05 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:06 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:06 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1297
+
+Table FCS.TMP_FC_F6_DATA:
+  1297 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:06 2026
+*** Total Count from New FILE : 1297 TABLE : 1297
+*** Processing ....for  LKK  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:07 2026
+*** Batch no = 818754
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1297
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:10 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:10 2026
+***
+*** Run F6 for LKM in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.LKM
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:10 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:11 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:11 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 660
+
+Table FCS.TMP_FC_F6_DATA:
+  660 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:11 2026
+*** Total Count from New FILE : 660 TABLE : 660
+*** Processing ....for  LKM  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:12 2026
+*** Batch no = 818755
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 660
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:15 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:15 2026
+***
+*** Run F6 for LTP in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.LTP
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:15 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:16 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:16 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1589
+
+Table FCS.TMP_FC_F6_DATA:
+  1589 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:17 2026
+*** Total Count from New FILE : 1589 TABLE : 1589
+*** Processing ....for  LTP  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:18 2026
+*** Batch no = 818756
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1589
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:20 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:20 2026
+***
+*** Run F6 for MWH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.MWH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:20 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:21 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:21 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 628
+
+Table FCS.TMP_FC_F6_DATA:
+  628 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:22 2026
+*** Total Count from New FILE : 628 TABLE : 628
+*** Processing ....for  MWH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:23 2026
+*** Batch no = 818757
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 628
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:25 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:25 2026
+***
+*** Run F6 for NCG in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.NCG
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:25 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:27 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:27 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 765
+
+Table FCS.TMP_FC_F6_DATA:
+  765 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:27 2026
+*** Total Count from New FILE : 765 TABLE : 765
+*** Processing ....for  NCG  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:28 2026
+*** Batch no = 818758
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 765
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:31 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:31 2026
+***
+*** Run F6 for NDH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.NDH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:31 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:32 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:32 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5500
+Commit point reached - logical record count 5750
+Commit point reached - logical record count 6000
+Commit point reached - logical record count 6250
+Commit point reached - logical record count 6500
+Commit point reached - logical record count 6750
+Commit point reached - logical record count 7000
+Commit point reached - logical record count 7250
+Commit point reached - logical record count 7306
+
+Table FCS.TMP_FC_F6_DATA:
+  7306 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:33 2026
+*** Total Count from New FILE : 7306 TABLE : 7306
+*** Processing ....for  NDH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:34 2026
+*** Batch no = 818759
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 7306
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:36 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:36 2026
+***
+*** Run F6 for NLC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.NLC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:36 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:38 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:38 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 132
+
+Table FCS.TMP_FC_F6_DATA:
+  132 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:38 2026
+*** Total Count from New FILE : 132 TABLE : 132
+*** Processing ....for  NLC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:39 2026
+*** Batch no = 818760
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 132
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:41 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:41 2026
+***
+*** Run F6 for NLT in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.NLT
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:41 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:43 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:43 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1359
+
+Table FCS.TMP_FC_F6_DATA:
+  1359 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:43 2026
+*** Total Count from New FILE : 1359 TABLE : 1359
+*** Processing ....for  NLT  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:44 2026
+*** Batch no = 818761
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1359
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:47 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:47 2026
+***
+*** Run F6 for NSH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.NSH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:47 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:48 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:48 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 190
+
+Table FCS.TMP_FC_F6_DATA:
+  190 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:48 2026
+*** Total Count from New FILE : 190 TABLE : 190
+*** Processing ....for  NSH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:49 2026
+*** Batch no = 818762
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 190
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:52 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:52 2026
+***
+*** Run F6 for OLM in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.OLM
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:52 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:53 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:53 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3456
+
+Table FCS.TMP_FC_F6_DATA:
+  3456 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:54 2026
+*** Total Count from New FILE : 3456 TABLE : 3456
+*** Processing ....for  OLM  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:02:55 2026
+*** Batch no = 818763
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 3456
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:02:58 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:02:58 2026
+***
+*** Run F6 for PCC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.PCC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:02:58 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:02:59 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:02:59 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 118
+
+Table FCS.TMP_FC_F6_DATA:
+  118 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:02:59 2026
+*** Total Count from New FILE : 118 TABLE : 118
+*** Processing ....for  PCC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:00 2026
+*** Batch no = 818764
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 118
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:03 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:03 2026
+***
+*** Run F6 for PMH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.PMH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:03 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:04 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:04 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5500
+Commit point reached - logical record count 5750
+Commit point reached - logical record count 6000
+Commit point reached - logical record count 6250
+Commit point reached - logical record count 6500
+Commit point reached - logical record count 6750
+Commit point reached - logical record count 7000
+Commit point reached - logical record count 7250
+Commit point reached - logical record count 7500
+Commit point reached - logical record count 7750
+Commit point reached - logical record count 8000
+Commit point reached - logical record count 8250
+Commit point reached - logical record count 8500
+Commit point reached - logical record count 8738
+Commit point reached - logical record count 8988
+Commit point reached - logical record count 9238
+Commit point reached - logical record count 9488
+Commit point reached - logical record count 9738
+Commit point reached - logical record count 9988
+Commit point reached - logical record count 10238
+Commit point reached - logical record count 10488
+Commit point reached - logical record count 10738
+Commit point reached - logical record count 10773
+
+Table FCS.TMP_FC_F6_DATA:
+  10773 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:05 2026
+*** Total Count from New FILE : 10773 TABLE : 10773
+*** Processing ....for  PMH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:06 2026
+*** Batch no = 818765
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 10773
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:10 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:10 2026
+***
+*** Run F6 for POH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.POH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:10 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:11 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:11 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3371
+
+Table FCS.TMP_FC_F6_DATA:
+  3371 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:11 2026
+*** Total Count from New FILE : 3371 TABLE : 3371
+*** Processing ....for  POH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:13 2026
+*** Batch no = 818766
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 3371
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:15 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:15 2026
+***
+*** Run F6 for PWH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.PWH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:15 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:16 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:16 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5500
+Commit point reached - logical record count 5750
+Commit point reached - logical record count 6000
+Commit point reached - logical record count 6250
+Commit point reached - logical record count 6500
+Commit point reached - logical record count 6750
+Commit point reached - logical record count 7000
+Commit point reached - logical record count 7250
+Commit point reached - logical record count 7500
+Commit point reached - logical record count 7750
+Commit point reached - logical record count 8000
+Commit point reached - logical record count 8250
+Commit point reached - logical record count 8500
+Commit point reached - logical record count 8738
+Commit point reached - logical record count 8988
+Commit point reached - logical record count 9238
+Commit point reached - logical record count 9488
+Commit point reached - logical record count 9738
+Commit point reached - logical record count 9988
+Commit point reached - logical record count 10238
+Commit point reached - logical record count 10488
+Commit point reached - logical record count 10738
+Commit point reached - logical record count 10988
+Commit point reached - logical record count 11238
+Commit point reached - logical record count 11488
+Commit point reached - logical record count 11738
+Commit point reached - logical record count 11988
+Commit point reached - logical record count 12238
+Commit point reached - logical record count 12488
+Commit point reached - logical record count 12738
+Commit point reached - logical record count 12988
+Commit point reached - logical record count 13238
+Commit point reached - logical record count 13488
+Commit point reached - logical record count 13738
+Commit point reached - logical record count 13988
+Commit point reached - logical record count 14238
+Commit point reached - logical record count 14488
+Commit point reached - logical record count 14503
+
+Table FCS.TMP_FC_F6_DATA:
+  14503 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:18 2026
+*** Total Count from New FILE : 14503 TABLE : 14503
+*** Processing ....for  PWH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:19 2026
+*** Batch no = 818767
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 14503
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:22 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:22 2026
+***
+*** Run F6 for PYN in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.PYN
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:22 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:23 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:24 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5500
+Commit point reached - logical record count 5750
+Commit point reached - logical record count 6000
+Commit point reached - logical record count 6250
+Commit point reached - logical record count 6500
+Commit point reached - logical record count 6750
+Commit point reached - logical record count 7000
+Commit point reached - logical record count 7250
+Commit point reached - logical record count 7500
+Commit point reached - logical record count 7750
+Commit point reached - logical record count 8000
+Commit point reached - logical record count 8250
+Commit point reached - logical record count 8500
+Commit point reached - logical record count 8738
+Commit point reached - logical record count 8988
+Commit point reached - logical record count 9238
+Commit point reached - logical record count 9488
+Commit point reached - logical record count 9738
+Commit point reached - logical record count 9988
+Commit point reached - logical record count 10238
+Commit point reached - logical record count 10488
+Commit point reached - logical record count 10634
+
+Table FCS.TMP_FC_F6_DATA:
+  10634 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:24 2026
+*** Total Count from New FILE : 10634 TABLE : 10634
+*** Processing ....for  PYN  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:26 2026
+*** Batch no = 818768
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 10634
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:28 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:28 2026
+***
+*** Run F6 for QEH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.QEH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:28 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:29 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:29 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1617
+
+Table FCS.TMP_FC_F6_DATA:
+  1617 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:30 2026
+*** Total Count from New FILE : 1617 TABLE : 1617
+*** Processing ....for  QEH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:31 2026
+*** Batch no = 818769
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1617
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:33 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:33 2026
+***
+*** Run F6 for QES in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.QES
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:33 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:35 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:35 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1635
+
+Table FCS.TMP_FC_F6_DATA:
+  1635 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:35 2026
+*** Total Count from New FILE : 1635 TABLE : 1635
+*** Processing ....for  QES  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:36 2026
+*** Batch no = 818770
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1635
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:39 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:39 2026
+***
+*** Run F6 for QMH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.QMH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:39 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:40 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:40 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 4960
+
+Table FCS.TMP_FC_F6_DATA:
+  4960 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:40 2026
+*** Total Count from New FILE : 4960 TABLE : 4960
+*** Processing ....for  QMH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:42 2026
+*** Batch no = 818771
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 4960
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:44 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:44 2026
+***
+*** Run F6 for RBC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.RBC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:44 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:45 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:45 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1034
+
+Table FCS.TMP_FC_F6_DATA:
+  1034 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:46 2026
+*** Total Count from New FILE : 1034 TABLE : 1034
+*** Processing ....for  RBC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:47 2026
+*** Batch no = 818772
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1034
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:49 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:49 2026
+***
+*** Run F6 for RH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.RH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:49 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:51 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:51 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4360
+
+Table FCS.TMP_FC_F6_DATA:
+  4360 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:51 2026
+*** Total Count from New FILE : 4360 TABLE : 4360
+*** Processing ....for  RH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:53 2026
+*** Batch no = 818773
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 4360
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:03:55 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:03:55 2026
+***
+*** Run F6 for SH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.SH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:03:55 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:03:56 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:03:56 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 253
+
+Table FCS.TMP_FC_F6_DATA:
+  253 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:03:57 2026
+*** Total Count from New FILE : 253 TABLE : 253
+*** Processing ....for  SH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:03:58 2026
+*** Batch no = 818774
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 253
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:00 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:00 2026
+***
+*** Run F6 for SJH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.SJH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:00 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:02 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:02 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 501
+
+Table FCS.TMP_FC_F6_DATA:
+  501 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:02 2026
+*** Total Count from New FILE : 501 TABLE : 501
+*** Processing ....for  SJH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:03 2026
+*** Batch no = 818775
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 501
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:06 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:06 2026
+***
+*** Run F6 for SKM in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.SKM
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:06 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:07 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:07 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 434
+
+Table FCS.TMP_FC_F6_DATA:
+  434 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:07 2026
+*** Total Count from New FILE : 434 TABLE : 434
+*** Processing ....for  SKM  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:08 2026
+*** Batch no = 818776
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 434
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:11 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:11 2026
+***
+*** Run F6 for SWC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.SWC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:11 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:12 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:12 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+
+Table FCS.TMP_FC_F6_DATA:
+  0 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:12 2026
+*** Total Count from New FILE : 0 TABLE : 0
+*** Processing ....for  SWC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:13 2026
+*** Batch no = 818777
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 0
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:16 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:16 2026
+***
+*** Run F6 for SYG in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.SYG
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:16 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:17 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:17 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 1977
+
+Table FCS.TMP_FC_F6_DATA:
+  1977 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:17 2026
+*** Total Count from New FILE : 1977 TABLE : 1977
+*** Processing ....for  SYG  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:19 2026
+*** Batch no = 818778
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1977
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:21 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:21 2026
+***
+*** Run F6 for TKO in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.TKO
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:21 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:22 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:22 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5500
+Commit point reached - logical record count 5750
+Commit point reached - logical record count 6000
+Commit point reached - logical record count 6250
+Commit point reached - logical record count 6500
+Commit point reached - logical record count 6750
+Commit point reached - logical record count 7000
+Commit point reached - logical record count 7250
+Commit point reached - logical record count 7500
+Commit point reached - logical record count 7715
+
+Table FCS.TMP_FC_F6_DATA:
+  7715 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:23 2026
+*** Total Count from New FILE : 7715 TABLE : 7715
+*** Processing ....for  TKO  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:24 2026
+*** Batch no = 818779
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 7715
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:27 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:27 2026
+***
+*** Run F6 for TMH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.TMH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:27 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:28 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:28 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5500
+Commit point reached - logical record count 5750
+Commit point reached - logical record count 6000
+Commit point reached - logical record count 6250
+Commit point reached - logical record count 6500
+Commit point reached - logical record count 6750
+Commit point reached - logical record count 7000
+Commit point reached - logical record count 7250
+Commit point reached - logical record count 7500
+Commit point reached - logical record count 7750
+Commit point reached - logical record count 8000
+Commit point reached - logical record count 8250
+Commit point reached - logical record count 8500
+Commit point reached - logical record count 8738
+Commit point reached - logical record count 8988
+Commit point reached - logical record count 9238
+Commit point reached - logical record count 9488
+Commit point reached - logical record count 9738
+Commit point reached - logical record count 9988
+Commit point reached - logical record count 10238
+Commit point reached - logical record count 10488
+Commit point reached - logical record count 10738
+Commit point reached - logical record count 10988
+Commit point reached - logical record count 11238
+Commit point reached - logical record count 11488
+Commit point reached - logical record count 11738
+Commit point reached - logical record count 11988
+Commit point reached - logical record count 12238
+Commit point reached - logical record count 12488
+Commit point reached - logical record count 12738
+Commit point reached - logical record count 12988
+Commit point reached - logical record count 13238
+Commit point reached - logical record count 13308
+
+Table FCS.TMP_FC_F6_DATA:
+  13308 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:29 2026
+*** Total Count from New FILE : 13308 TABLE : 13308
+*** Processing ....for  TMH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:31 2026
+*** Batch no = 818780
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 13308
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:34 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:34 2026
+***
+*** Run F6 for TPH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.TPH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:34 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:35 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:35 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 143
+
+Table FCS.TMP_FC_F6_DATA:
+  143 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:36 2026
+*** Total Count from New FILE : 143 TABLE : 143
+*** Processing ....for  TPH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:37 2026
+*** Batch no = 818781
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 143
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:39 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:39 2026
+***
+*** Run F6 for TSH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.TSH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:39 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:40 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:40 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1019
+
+Table FCS.TMP_FC_F6_DATA:
+  1019 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:41 2026
+*** Total Count from New FILE : 1019 TABLE : 1019
+*** Processing ....for  TSH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:42 2026
+*** Batch no = 818782
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1019
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:44 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:44 2026
+***
+*** Run F6 for TSN in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.TSN
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:44 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:46 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:46 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1363
+
+Table FCS.TMP_FC_F6_DATA:
+  1363 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:46 2026
+*** Total Count from New FILE : 1363 TABLE : 1363
+*** Processing ....for  TSN  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:47 2026
+*** Batch no = 818783
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1363
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:50 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:50 2026
+***
+*** Run F6 for TSW in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.TSW
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:50 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:51 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:51 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2288
+
+Table FCS.TMP_FC_F6_DATA:
+  2288 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:51 2026
+*** Total Count from New FILE : 2288 TABLE : 2288
+*** Processing ....for  TSW  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:53 2026
+*** Batch no = 818784
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 2288
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:04:55 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:04:55 2026
+***
+*** Run F6 for TWE in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.TWE
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:04:55 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:04:57 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:04:57 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1516
+
+Table FCS.TMP_FC_F6_DATA:
+  1516 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:04:57 2026
+*** Total Count from New FILE : 1516 TABLE : 1516
+*** Processing ....for  TWE  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:04:58 2026
+*** Batch no = 818785
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1516
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:01 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:01 2026
+***
+*** Run F6 for TWH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.TWH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:01 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:02 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:02 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 729
+
+Table FCS.TMP_FC_F6_DATA:
+  729 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:02 2026
+*** Total Count from New FILE : 729 TABLE : 729
+*** Processing ....for  TWH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:04 2026
+*** Batch no = 818786
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 729
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:06 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:06 2026
+***
+*** Run F6 for TYH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.TYH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:06 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:07 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:08 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 27
+
+Table FCS.TMP_FC_F6_DATA:
+  27 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:08 2026
+*** Total Count from New FILE : 27 TABLE : 27
+*** Processing ....for  TYH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:09 2026
+*** Batch no = 818787
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 27
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:11 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:11 2026
+***
+*** Run F6 for UCH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.UCH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:11 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:13 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:13 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4750
+Commit point reached - logical record count 5000
+Commit point reached - logical record count 5250
+Commit point reached - logical record count 5500
+Commit point reached - logical record count 5750
+Commit point reached - logical record count 6000
+Commit point reached - logical record count 6250
+Commit point reached - logical record count 6500
+Commit point reached - logical record count 6750
+Commit point reached - logical record count 7000
+Commit point reached - logical record count 7250
+Commit point reached - logical record count 7500
+Commit point reached - logical record count 7750
+Commit point reached - logical record count 8000
+Commit point reached - logical record count 8250
+Commit point reached - logical record count 8500
+Commit point reached - logical record count 8738
+Commit point reached - logical record count 8988
+Commit point reached - logical record count 9238
+Commit point reached - logical record count 9488
+Commit point reached - logical record count 9738
+Commit point reached - logical record count 9988
+Commit point reached - logical record count 10238
+Commit point reached - logical record count 10488
+Commit point reached - logical record count 10738
+Commit point reached - logical record count 10988
+Commit point reached - logical record count 11238
+Commit point reached - logical record count 11488
+Commit point reached - logical record count 11738
+Commit point reached - logical record count 11988
+Commit point reached - logical record count 12238
+Commit point reached - logical record count 12488
+Commit point reached - logical record count 12738
+Commit point reached - logical record count 12988
+Commit point reached - logical record count 13238
+Commit point reached - logical record count 13488
+Commit point reached - logical record count 13695
+
+Table FCS.TMP_FC_F6_DATA:
+  13695 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:14 2026
+*** Total Count from New FILE : 13695 TABLE : 13695
+*** Processing ....for  UCH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:15 2026
+*** Batch no = 818788
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 13695
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:18 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:19 2026
+***
+*** Run F6 for WKC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.WKC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:19 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:20 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:20 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1034
+
+Table FCS.TMP_FC_F6_DATA:
+  1034 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:20 2026
+*** Total Count from New FILE : 1034 TABLE : 1034
+*** Processing ....for  WKC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:21 2026
+*** Batch no = 818789
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1034
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:24 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:24 2026
+***
+*** Run F6 for WPC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.WPC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:24 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:25 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:25 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 744
+
+Table FCS.TMP_FC_F6_DATA:
+  744 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:25 2026
+*** Total Count from New FILE : 744 TABLE : 744
+*** Processing ....for  WPC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:26 2026
+*** Batch no = 818790
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 744
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:29 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:29 2026
+***
+*** Run F6 for WTH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.WTH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:29 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:30 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:30 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 432
+
+Table FCS.TMP_FC_F6_DATA:
+  432 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:30 2026
+*** Total Count from New FILE : 432 TABLE : 432
+*** Processing ....for  WTH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:32 2026
+*** Batch no = 818791
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 432
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:34 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:34 2026
+***
+*** Run F6 for WTS in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.WTS
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:34 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:35 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:35 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 33
+
+Table FCS.TMP_FC_F6_DATA:
+  33 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:36 2026
+*** Total Count from New FILE : 33 TABLE : 33
+*** Processing ....for  WTS  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:37 2026
+*** Batch no = 818792
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 33
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:39 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:39 2026
+***
+*** Run F6 for WYY in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.WYY
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:39 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:41 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:41 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 434
+
+Table FCS.TMP_FC_F6_DATA:
+  434 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:41 2026
+*** Total Count from New FILE : 434 TABLE : 434
+*** Processing ....for  WYY  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:42 2026
+*** Batch no = 818793
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 434
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:44 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:45 2026
+***
+*** Run F6 for YCH in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.YCH
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:45 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:46 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:46 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 2000
+Commit point reached - logical record count 2250
+Commit point reached - logical record count 2500
+Commit point reached - logical record count 2750
+Commit point reached - logical record count 3000
+Commit point reached - logical record count 3250
+Commit point reached - logical record count 3500
+Commit point reached - logical record count 3750
+Commit point reached - logical record count 4000
+Commit point reached - logical record count 4250
+Commit point reached - logical record count 4500
+Commit point reached - logical record count 4732
+
+Table FCS.TMP_FC_F6_DATA:
+  4732 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:46 2026
+*** Total Count from New FILE : 4732 TABLE : 4732
+*** Processing ....for  YCH  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:48 2026
+*** Batch no = 818794
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 4732
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:50 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:50 2026
+***
+*** Run F6 for YFC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.YFC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:50 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:51 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:51 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1358
+
+Table FCS.TMP_FC_F6_DATA:
+  1358 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:52 2026
+*** Total Count from New FILE : 1358 TABLE : 1358
+*** Processing ....for  YFC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:53 2026
+*** Batch no = 818795
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1358
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:05:56 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:05:56 2026
+***
+*** Run F6 for YFS in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.YFS
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:05:56 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:05:57 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:05:57 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 816
+
+Table FCS.TMP_FC_F6_DATA:
+  816 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:05:57 2026
+*** Total Count from New FILE : 816 TABLE : 816
+*** Processing ....for  YFS  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:05:58 2026
+*** Batch no = 818796
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 816
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:06:01 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:06:01 2026
+***
+*** Run F6 for YJC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.YJC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:06:01 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:06:02 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:06:02 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 1862
+
+Table FCS.TMP_FC_F6_DATA:
+  1862 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:06:03 2026
+*** Total Count from New FILE : 1862 TABLE : 1862
+*** Processing ....for  YJC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:06:04 2026
+*** Batch no = 818797
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1862
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:06:06 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:06:06 2026
+***
+*** Run F6 for YLC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.YLC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:06:06 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:06:08 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:06:08 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 250
+Commit point reached - logical record count 500
+Commit point reached - logical record count 750
+Commit point reached - logical record count 1000
+Commit point reached - logical record count 1250
+Commit point reached - logical record count 1500
+Commit point reached - logical record count 1750
+Commit point reached - logical record count 1804
+
+Table FCS.TMP_FC_F6_DATA:
+  1804 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:06:08 2026
+*** Total Count from New FILE : 1804 TABLE : 1804
+*** Processing ....for  YLC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:06:09 2026
+*** Batch no = 818798
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 1804
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:06:12 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:06:12 2026
+***
+*** Run F6 for YPC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.YPC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:06:12 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:06:13 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:06:13 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+
+Table FCS.TMP_FC_F6_DATA:
+  0 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:06:13 2026
+*** Total Count from New FILE : 0 TABLE : 0
+*** Processing ....for  YPC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:06:14 2026
+*** Batch no = 818799
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 0
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:06:17 2026
+***
+***
+*** New Dispensing Drug Interface started at Wed Dec 9 06:06:17 2026
+***
+*** Run F6 for YSC in FCSORADB Server
+*** Reading New Dispensing Drug File
+_______________________________________________________________
+                                                               
+*** FILE NAME is : DC-TRX.20261208.YSC
+_______________________________________________________________
+*** New Dispensing Drug Interface Step 1 Wed Dec 9 06:06:17 2026
+SP2-0103: Nothing in SQL buffer to run.
+*** START LOAD DATA Wed Dec 9 06:06:18 2026
+
+SQL*Loader: Release 19.0.0.0.0 - Production on Wed Dec 9 06:06:18 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+
+Table FCS.TMP_FC_F6_DATA:
+  0 Rows successfully loaded.
+
+Check the log file:
+  /appl/pbrc/home/pbrcadm/ddintf/log/F6DATALOAD.20261208.FCSORADB.log
+for more information about the load.
+*** END LOAD DATA Wed Dec 9 06:06:18 2026
+*** Total Count from New FILE : 0 TABLE : 0
+*** Processing ....for  YSC  for  20261208  batch
+*** New Dispensing Drug Interface Step 2 Wed Dec 9 06:06:20 2026
+*** Batch no = 818800
+*** Adding new interface records to fc_f6_data ...
+*** Number of records added to fc_f6_data : 0
+*** New Dispensing Drug Interface COMPLETED SUCCESSFULLY
+*** END at Wed Dec 9 06:06:22 2026

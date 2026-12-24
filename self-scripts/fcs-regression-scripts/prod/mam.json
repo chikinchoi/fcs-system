@@ -1,0 +1,21 @@
+{
+  "loginPage": "mlogin.jsp",
+  "hospital": "",
+  "workstation": "MAM",
+  "location": "",
+  "searches": [
+    {
+      "hospital": "HHH",
+      "caseNo": "MED 9500166K",
+      "receiptNo": "DRD004632F",
+      "file": "HHH-search-by-case-receipt.png"
+    },
+    {
+      "hospital": "HHH",
+      "moeOrderNo": "260046403",
+      "file": "HHH-search-by-moe-order-no.png"
+    }
+  ],
+  "reprintSerial": "HHH0001065",
+  "reprintFile": "HHH-reprint.png"
+}

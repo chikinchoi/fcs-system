@@ -43,7 +43,7 @@ PowerShell or Command Prompt:
 
 ```text
 cd C:\Users\CCK585\Desktop\workspace\fcs-system
-node self-scripts/pull-db-code/pull-db-code.js
+node self-scripts/pull-db-code/pull-db-code.js db.sit.json
 node self-scripts/pull-db-code/pull-db-code.js db.uat.json
 node self-scripts/pull-db-code/pull-db-code.js db.prod.json
 ```
@@ -52,19 +52,19 @@ Git Bash:
 
 ```text
 cd /c/Users/CCK585/Desktop/workspace/fcs-system
-node self-scripts/pull-db-code/pull-db-code.js
+node self-scripts/pull-db-code/pull-db-code.js db.sit.json
 node self-scripts/pull-db-code/pull-db-code.js db.uat.json
 node self-scripts/pull-db-code/pull-db-code.js db.prod.json
 ```
 
-Run only the line for the environment you want. The first `node` line is SIT and uses `db.sit.json`. The second is UAT. The third is production.
+Run only the line for the environment you want. SIT is `db.sit.json`. UAT is `db.uat.json`. Production is `db.prod.json`.
 
 The file name chooses the output folder: `out_sit`, `out_uat`, or `out_prod`. To use another name, pass `db.<name>.json` or set `"label"` in the JSON.
 
 ## Output
 
 ```text
-self-scripts/pull-db-code/out_sit/YYYYMMDD_HHMMSS/
+D:\FCS\self-scripts-output\pull-db-code\out_sit\YYYYMMDD_HHMMSS\
   procedure/
   function/
   package/

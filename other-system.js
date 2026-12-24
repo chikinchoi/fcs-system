@@ -32,12 +32,20 @@
         ["Link", "Not saved as a SIT URL in memo.md or Chrome bookmarks."],
         ["Note", "memo.md records a PBRC launcher used for preprod, not SIT. Folder C:\\PBRCpowerLauncher. Example launch URL https://wcdcpbrcmdt708:12170/pbrc/launch.json. Add https://wcdcpbrcmdt708:12170/pbrc in PBRC Launcher. Example id ha5dc, password power, for preprod."]
       ]
+    },
+    {
+      title: "PBRC monthly maintenance task list",
+      rows: [
+        ["Link", "http://pbrcdy2022:13579/"],
+        ["Login", "admin"],
+        ["Password", "P@ssw0rd"]
+      ]
     }
   ];
 
   root.innerHTML =
     '<div class="health-page self-script-page">' +
-    '<div class="dash-top"><h1>Other system</h1>' +
+    '<div class="dash-top"><h1>Other system info</h1>' +
     '<p class="src">SIT logins for systems outside FCS. OPAS and IPAS are the links saved in memo.md and the Chrome bookmarks. CMS and PBRC have no saved SIT link.</p></div>' +
     items.map(card).join("") +
     "</div>";

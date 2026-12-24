@@ -1,0 +1,13 @@
+---
+description: Use a table when a comparison is easier to read that way
+alwaysApply: true
+---
+
+# Comparison tables
+
+When an answer compares two or more things, use a Markdown table if the rows and columns make the comparison easier to read. A table is a preference, not a requirement.
+
+- Use a table for side-by-side facts such as speed, time, size, count, or result.
+- Keep a short sentence when there is only one fact, or when a sentence is clearer than a grid.
+- Put the measured value in the cell. If a value is estimated, say so in the cell and give the basis in one line under the table.
+---

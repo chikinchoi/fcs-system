@@ -1,0 +1,14 @@
+{
+  "reportDate": "",
+  "groups": [
+    {
+      "loginHospital": "VH",
+      "searches": [
+        { "hospital": "VH", "key": "SOPD26289090", "orderList": true, "file": "VH-search-by-case-no.png" },
+        { "hospital": "VH", "key": "260020845", "orderList": false, "file": "VH-search-by-moe-order-no.png" },
+        { "hospital": "VH", "key": "DRQ004018Y", "orderList": false, "reprint": true, "file": "VH-search-by-receipt-no.png" },
+        { "hospital": "VH", "key": "IVH 26140000798", "orderList": false, "file": "VH-search-by-sfi-no.png" }
+      ]
+    }
+  ]
+}

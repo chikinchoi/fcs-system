@@ -1,0 +1,14 @@
+{
+  "groups": [
+    {
+      "loginHospital": "TMH",
+      "searches": [
+        { "hospital": "TMH", "key": "D6930930", "orderList": false, "file": "TMH-search-by-hkid.png" },
+        { "hospital": "TMH", "key": "GOTS23225082", "orderList": false, "file": "TMH-search-by-case-no.png" },
+        { "hospital": "TMH", "key": "261501679", "orderList": false, "file": "TMH-search-by-moe-order-no.png" },
+        { "hospital": "TMH", "key": "DRQ4812184", "orderList": false, "reprint": true, "file": "TMH-search-by-receipt-no.png" },
+        { "hospital": "TMH", "key": "ITMH26140038689", "orderList": false, "file": "TMH-search-by-sfi-no.png" }
+      ]
+    }
+  ]
+}

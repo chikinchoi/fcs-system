@@ -25,7 +25,7 @@
  * The file name sets the output folder: out_sit, out_uat, or out_prod.
  * An optional label in the JSON overrides that folder name.
  *
- *   node self-scripts/pull-db-code/pull-db-code.js
+ *   node self-scripts/pull-db-code/pull-db-code.js db.sit.json
  *   node self-scripts/pull-db-code/pull-db-code.js db.uat.json
  *   node self-scripts/pull-db-code/pull-db-code.js db.prod.json
  */
@@ -187,7 +187,7 @@ function loadConfig() {
   }
   var connectString = easyConnect(process.env.FCS_DB_CONNECT || file.connectString);
   var user = String(process.env.FCS_DB_USER || file.user || "").trim();
-  var password = String(process.env.FCS_DB_PASSWORD || file.password || "");
+  var password = String(process.env.FCS_DB_PASSWORD || file.password || "").trim();
   var ownerRaw = process.env.FCS_DB_OWNER || file.owner || "";
   var labelRaw = String(file.label || "").trim().toLowerCase();
   if (!labelRaw) {
@@ -197,8 +197,13 @@ function loadConfig() {
   if (!/^[a-z0-9][a-z0-9_-]{0,31}$/.test(labelRaw)) {
     throw new Error("label must be letters, digits, _ or -, up to 32 characters.");
   }
-  if (!connectString || !user || !password) {
-    throw new Error("Connection string, username, and password are required. Put them in " + configFile + " or FCS_DB_CONNECT, FCS_DB_USER, and FCS_DB_PASSWORD.");
+  if (!connectString || !user) {
+    throw new Error("Connection string and username are required. Put them in " + configFile + " or FCS_DB_CONNECT and FCS_DB_USER.");
+  }
+  if (!password) {
+    var none = new Error("NO PASSWORD for " + (user || "?") + ". Login was not attempted.");
+    none.noPassword = true;
+    throw none;
   }
   if (connectString.length > 500) throw new Error("Connection string is too long.");
   user = ident(user, "Username");
@@ -616,6 +621,8 @@ function safeMessage(err) {
   return String(err && err.message || err);
 }
 
+var loginState = { done: false, user: "" };
+
 async function main() {
   if (!oracledb) {
     throw new Error("The database driver is not installed. In the fcs-system folder run npm install, then run this script again.");
@@ -623,9 +630,10 @@ async function main() {
   oracledb.outFormat = oracledb.OUT_FORMAT_OBJECT;
   oracledb.autoCommit = false;
   var cred = loadConfig();
-  var dir = path.join(HERE, "out_" + cred.label, stamp());
+  var dir = path.join("D:\\FCS\\self-scripts-output\\pull-db-code", "out_" + cred.label, stamp());
   fs.mkdirSync(dir, { recursive: true });
   var conn;
+  loginState.user = cred.user;
   try {
     conn = await oracledb.getConnection({
       user: cred.user,
@@ -633,9 +641,10 @@ async function main() {
       connectString: cred.connectString,
       connectTimeout: 15
     });
+    loginState.done = true;
     conn.callTimeout = 300000;
     await conn.execute("SET TRANSACTION READ ONLY");
-    console.log("Connected as " + cred.user + ". Reading " + cred.owner + " (" + cred.label + "). Read only.");
+    console.log("LOGIN SUCCESS " + cred.user + ". Reading " + cred.owner + " (" + cred.label + "). Read only.");
     var objects = await readObjects(conn, cred.owner);
     var written = await writeSource(conn, cred.owner, objects, dir);
     var alreadyTriggers = {};
@@ -699,6 +708,16 @@ async function main() {
 }
 
 main().catch(function (err) {
+  if (err && err.noPassword) {
+    console.error(err.message);
+    process.exitCode = 2;
+    return;
+  }
+  if (!loginState.done && loginState.user) {
+    console.error("LOGIN FAILED " + loginState.user + ". No retry. " + safeMessage(err));
+    process.exitCode = 2;
+    return;
+  }
   console.error(safeMessage(err));
   process.exitCode = 1;
 });

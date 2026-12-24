@@ -1,33 +1,75 @@
 (function () {
   var TITLES = {
     sdc: "SDC data flow",
+    f6: "F6",
+    f7: "F7",
+    "payha-charging": "PayHA creation",
+    "medd-wss-overview": "fcs-medd-generic-wss — Overview",
+    "medd-wss-api": "fcs-medd-generic-wss — PMS APIs",
+    "medd-wss-medd": "fcs-medd-generic-wss — MEDD APIs",
     "receipt-moe": "Receipt type — MOE",
     "receipt-sfi": "Receipt type — SFI",
+    "receipt-status": "Receipt status",
     charge: "OPAS pay flag",
+    "attn-appt": "Attendance and appointment",
+    "attn-appt-flow": "Attendance & appointment (visual)",
+    "kiosk-asc": "Kiosk ASC",
+    "payha-asc": "PayHA ASC",
     "reg-generic": "FCS Generic",
     "reg-payha": "PayHA",
     "reg-kiosk": "Kiosk",
     "reg-frontend": "Frontend",
     log: "Request log",
-    health: "Production health",
+    incident: "Production incident",
+    "incident-noise": "Noise list",
+    "email-support": "FCS email support",
+    health: "MOE and receipts (prod)",
     path: "CMS path healthness",
+    "payha-path": "PayHa path healthness",
+    "f6-health": "F6 healthness",
     day: "Day counts",
     dhp: "DHP before and after",
+    "dhp-medd": "MEDD DHP rollout",
     "dhp-flow": "DHP flows",
+    urls: "FCS URLs",
     mam: "MAM login",
     station: "Station row",
-    dayend: "Day-end non production",
-    scripts: "Self script",
-    other: "Other system",
-    prodcr: "Prod vs CR"
+    dayend: "Day-end",
+    "dayend-health": "Day-end (non-prod)",
+    "dayend-health-prod": "Day-end (prod)",
+    "script-magic": "Magic word",
+    "script-log": "Pull all application log",
+    "script-dayend": "Pull dayend log/scripts",
+    "script-db": "Pull database schema/sp/data",
+    "script-page": "FCS-system page",
+    "script-png": "Backup receipt png",
+    "script-ear": "Backup production ear",
+    "script-encrypt": "Password encryption (dayend)",
+    "script-pbrc": "Scripts",
+    "pbrc-pre": "PBRC pre-requisite",
+    "pbrc-stop": "Stop Services",
+    "pbrc-deploy": "Deploy Changes",
+    "pbrc-resume": "Resume Services",
+    deploy: "Deployment command",
+    switchover: "Switchover",
+    other: "Other system info",
+    prodcr: "Prod vs CR",
+    "workflow-restart": "Workflow restart",
+    "regression-test": "Regression test"
   };
 
-  document.body.classList.add("mod-sdc");
   document.querySelector(".side").addEventListener("click", function (e) {
     var btn = e.target.closest("[data-module]");
     if (!btn) return;
     show(btn.getAttribute("data-module"));
   });
+  var saved = location.hash.replace(/^#/, "");
+  if (saved === "email-dup-receipt") saved = "email-support";
+  var known = false;
+  document.querySelectorAll(".side [data-module]").forEach(function (btn) {
+    if (btn.getAttribute("data-module") === saved) known = true;
+  });
+  show(known ? saved : "sdc");
 
   var RATE_SQL =
     "SELECT pay_cde, pay_flag, charge_rate, effective_dte, expiry_dte\n" +
@@ -48,7 +90,9 @@
 
   renderReceiptMoe();
   renderReceiptSfi();
+  renderReceiptStatus();
   renderCharge();
+  renderAttnAppt();
 
   function show(id) {
     var reg = id.indexOf("reg-") === 0;
@@ -58,25 +102,52 @@
       btn.classList.toggle("on", btn.getAttribute("data-module") === id);
     });
     document.getElementById("view-sdc").classList.toggle("hidden", id !== "sdc");
+    document.getElementById("view-f6").classList.toggle("hidden", id !== "f6");
+    document.getElementById("view-f7").classList.toggle("hidden", id !== "f7");
+    document.getElementById("view-incident").classList.toggle("hidden", id !== "incident");
+    document.getElementById("view-incident-noise").classList.toggle("hidden", id !== "incident-noise");
+    document.getElementById("view-email-support").classList.toggle("hidden", id !== "email-support");
     document.getElementById("view-health").classList.toggle("hidden", id !== "health");
     document.getElementById("view-path").classList.toggle("hidden", id !== "path");
+    document.getElementById("view-payha-path").classList.toggle("hidden", id !== "payha-path");
+    document.getElementById("view-f6-health").classList.toggle("hidden", id !== "f6-health");
     document.getElementById("view-day").classList.toggle("hidden", id !== "day");
     document.getElementById("view-dhp").classList.toggle("hidden", id !== "dhp");
+    document.getElementById("view-dhp-medd").classList.toggle("hidden", id !== "dhp-medd");
     document.getElementById("view-dhp-flow").classList.toggle("hidden", id !== "dhp-flow");
+    document.getElementById("view-urls").classList.toggle("hidden", id !== "urls");
     document.getElementById("view-mam").classList.toggle("hidden", id !== "mam");
     document.getElementById("view-station").classList.toggle("hidden", id !== "station");
     document.getElementById("view-receipt-moe").classList.toggle("hidden", id !== "receipt-moe");
     document.getElementById("view-receipt-sfi").classList.toggle("hidden", id !== "receipt-sfi");
+    document.getElementById("view-receipt-status").classList.toggle("hidden", id !== "receipt-status");
     document.getElementById("view-charge").classList.toggle("hidden", id !== "charge");
+    document.getElementById("view-attn-appt").classList.toggle("hidden", id !== "attn-appt");
+    document.getElementById("view-attn-appt-flow").classList.toggle("hidden", id !== "attn-appt-flow");
+    document.getElementById("view-kiosk-asc").classList.toggle("hidden", id !== "kiosk-asc");
+    document.getElementById("view-payha-asc").classList.toggle("hidden", id !== "payha-asc");
+    document.getElementById("view-payha-charging").classList.toggle("hidden", id !== "payha-charging");
+    document.getElementById("view-medd-wss-overview").classList.toggle("hidden", id !== "medd-wss-overview");
+    document.getElementById("view-medd-wss-api").classList.toggle("hidden", id !== "medd-wss-api");
+    document.getElementById("view-medd-wss-medd").classList.toggle("hidden", id !== "medd-wss-medd");
     document.getElementById("view-regression").classList.toggle("hidden", !reg);
     document.getElementById("view-log").classList.toggle("hidden", !log);
     document.getElementById("view-dayend").classList.toggle("hidden", id !== "dayend");
-    document.getElementById("view-scripts").classList.toggle("hidden", id !== "scripts");
+    document.getElementById("view-dayend-health").classList.toggle("hidden", id !== "dayend-health");
+    document.getElementById("view-dayend-health-prod").classList.toggle("hidden", id !== "dayend-health-prod");
+    ["script-png", "script-log", "script-db", "script-magic", "script-page", "script-ear", "script-dayend", "script-encrypt", "script-pbrc", "pbrc-pre", "pbrc-stop", "pbrc-deploy", "pbrc-resume"].forEach(function (name) {
+      document.getElementById("view-" + name).classList.toggle("hidden", id !== name);
+    });
+    document.getElementById("view-deploy").classList.toggle("hidden", id !== "deploy");
+    document.getElementById("view-switchover").classList.toggle("hidden", id !== "switchover");
     document.getElementById("view-other").classList.toggle("hidden", id !== "other");
+    document.getElementById("view-workflow-restart").classList.toggle("hidden", id !== "workflow-restart");
+    document.getElementById("view-regression-test").classList.toggle("hidden", id !== "regression-test");
     document.getElementById("view-prodcr").classList.toggle("hidden", id !== "prodcr");
     if (id === "prodcr") openProdCr();
     document.getElementById("page-title").textContent = TITLES[id] || id;
     document.title = "FCS system — " + (TITLES[id] || id);
+    if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
     if (reg && window.fcsRegression) window.fcsRegression.show(id.slice(4));
     if (log && window.fcsRegression) window.fcsRegression.showLog();
   }
@@ -293,6 +364,105 @@
       "</div>";
   }
 
+  function renderAttnAppt() {
+    var root = document.getElementById("view-attn-appt");
+    root.innerHTML =
+      '<div class="charge-read">' +
+      "<h2>Three times on one visit</h2>" +
+      '<div class="clocks">' +
+      '<p class="clock slot"><b>Slot Time</b>The booked appointment.</p>' +
+      '<p class="clock attn"><b>Attn Time</b>The patient has arrived. OPAS recorded it.</p>' +
+      '<p class="clock save"><b>Service time</b>When the shroff pressed Save.</p>' +
+      "</div>" +
+      "<ul>" +
+      "<li>Attendance History lists <b>arrivals</b>. Each row is one arrival.</li>" +
+      "<li><b>Slot Time</b> on that row is the booking. The appointment number is not a column. It travels with the row when selected.</li>" +
+      "<li>A booking the patient never attended, or an arrival older than the window below, is <b>not on the list</b>.</li>" +
+      "<li>On one SIT visit the three times were slot <b>09:00</b>, attendance <b>18:12</b>, and FCS save <b>18:34</b>.</li>" +
+      "</ul>" +
+      "<h2>What the shroff searched</h2>" +
+      "<p>Only a <b>new</b> payment runs the appointment SQL for checking.</p>" +
+      '<div class="receipt-pair">' +
+      '<section class="receipt-card"><h3>MOE number <span class="end end-c">C</span></h3>' +
+      "<ul>" +
+      "<li>The order is <b>already in FCS</b>, so the service time is already filled.</li>" +
+      "<li>Save <b>updates</b> that order. The SQL does <b>not</b> run.</li>" +
+      "<li><b>Already linked</b>, or specialty and unit are filled: payment screen. No list.</li>" +
+      "<li><b>Not linked</b>, and the patient arrived today: today's arrivals only. Picking one still updates the same order.</li>" +
+      "<li><b>No arrival today</b>: payment screen. The SQL does not run.</li>" +
+      "</ul></section>" +
+      '<section class="receipt-card"><h3>Receipt number <span class="end end-c">C</span></h3>' +
+      "<ul>" +
+      "<li>Same as an MOE number. A receipt means the order <b>already exists</b>.</li>" +
+      "<li>Save updates it. The SQL does <b>not</b> run.</li>" +
+      "<li>The list, when it appears, is <b>today only</b>, and only when that order is not yet linked.</li>" +
+      "</ul></section>" +
+      "</div>" +
+      '<div class="receipt-pair">' +
+      '<section class="receipt-card"><h3>Case number or HKID</h3>' +
+      "<ul>" +
+      "<li>FCS does <b>not</b> open an existing drug order first.</li>" +
+      "<li>It asks OPAS for arrivals in the <b>past 7 days</b>.</li>" +
+      "<li><b>A visit is selected</b>, and Do Not Associate Attendance is left unchecked: Save starts a <b>new</b> order. The SQL runs. Free visit is <span class=\"end end-a\">A</span>. Already used is <span class=\"end end-b\">B</span>.</li>" +
+      "<li><b>No arrivals</b>, or the box is ticked: type specialty and unit. No visit is sent. <span class=\"end end-c\">C</span>. Save can still make a receipt.</li>" +
+      "</ul></section>" +
+      '<section class="receipt-card"><h3>Attendance List button</h3>' +
+      "<ul>" +
+      "<li>On the payment screen. Looks back <b>7 days</b>.</li>" +
+      "<li>Already linked: <b>OK</b> and the checkbox are locked.</li>" +
+      "<li>Empty result: <b>Have NO attendance in the past 7 days!</b></li>" +
+      "<li>From an MOE or receipt order the service time stays filled, so Save stays <span class=\"end end-c\">C</span>.</li>" +
+      "</ul></section>" +
+      "</div>" +
+      "<h2>At a glance</h2>" +
+      "<table class=\"plain\"><thead><tr><th>The shroff types</th><th>What opens</th><th>How far back</th><th>Ending</th></tr></thead><tbody>" +
+      "<tr><td>MOE or receipt, already linked</td><td>Payment screen</td><td>No list</td><td class=\"end-c\">C. SQL not run</td></tr>" +
+      "<tr><td>MOE or receipt, not linked, arrived today</td><td>Attendance list, then the same order</td><td>Today</td><td class=\"end-c\">C. SQL not run</td></tr>" +
+      "<tr><td>Case or HKID, a visit is selected</td><td>Attendance list, then a new order</td><td>7 days</td><td><span class=\"end-a\">A</span> if free, <span class=\"end-b\">B</span> if already used</td></tr>" +
+      "<tr><td>Case or HKID, no visit, or do not associate</td><td>Type specialty and unit</td><td>7 days looked, none used</td><td class=\"end-c\">C. SQL not run</td></tr>" +
+      "</tbody></table>" +
+      "</div>" +
+      '<div class="stories">' +
+      chapter("Three ways Save can end", [
+        scene("free", [
+          ["A", "new order"],
+          ["Visit", "selected"],
+          ["appointment SQL for checking", "this visit is free"],
+          ["that's why", "receipt is created"]
+        ]),
+        scene("used", [
+          ["B", "new order"],
+          ["Visit", "selected"],
+          ["appointment SQL for checking", "this visit is already used"],
+          ["that's why", "associated with another MOE order"]
+        ]),
+        scene("skip", [
+          ["C", "existing order, or no visit"],
+          ["appointment SQL for checking", "not run"],
+          ["that's why", "Save can still finish"]
+        ])
+      ]) +
+      "</div>" +
+      '<div class="charge-read">' +
+      "<h2>What a new manual save writes</h2>" +
+      "<p>This is <span class=\"end end-a\">A</span>: no MOE number, a visit selected, and the SQL found the visit free. The drug was added by hand, so the MOE number stays <b>blank</b> and the line number starts at <b>1001</b>.</p>" +
+      "<table class=\"plain\"><thead><tr><th>Table</th><th>What is written</th></tr></thead><tbody>" +
+      "<tr><td><span class=\"mono\">fc_opas_attn</span></td><td>FCS copy of the visit. Service time is the Save time, not the slot and not the attendance time. Also stores the appointment number, specialty, unit, slot time, and payment time.</td></tr>" +
+      "<tr><td><span class=\"mono\">fc_drug_charging</span></td><td>The drug line for that same service time. MOE number blank. Status IS. Line number from 1001.</td></tr>" +
+      "<tr><td><span class=\"mono\">fc_case_services</span></td><td>The new drug service at that service time.</td></tr>" +
+      "<tr><td><span class=\"mono\">fc_receipts</span></td><td>The new receipt. Status IS, debit.</td></tr>" +
+      "</tbody></table>" +
+      "<ul>" +
+      "<li>The SQL looks up that appointment number at the <b>hospital</b>, on <b>any case</b>, and keeps a drug charge whose status is not <b>CC</b>.</li>" +
+      "<li><b>One row</b>: the visit is already used. Save stops. <span class=\"end end-b\">B</span></li>" +
+      "<li><b>No row</b>: the visit is free. <span class=\"end end-a\">A</span></li>" +
+      "<li>A visit used under <b>another case number</b> still blocks the save.</li>" +
+      "<li><span class=\"end end-c\">C</span> with no visit can still write <span class=\"mono\">fc_opas_attn</span> with appointment number <b>-1</b>. That row does not run the SQL.</li>" +
+      "</ul>" +
+      '<p class="src">Save API: <span class="mono">fcs_web_p_u_drug_payment_131</span>. The check is <span class="mono">oa.appt_seq = ?</span> with <span class="mono">dc.status_cde &lt;&gt; \'CC\'</span>.</p>' +
+      "</div>";
+  }
+
   function renderReceiptMoe() {
     var root = document.getElementById("view-receipt-moe");
     root.innerHTML =
@@ -376,6 +546,115 @@
       "</div>" +
       '<p class="src">80 and 40 are sample amounts. A full waive is DV only. A partial waive is DV and DR. MOE: <span class="mono">fcs_p_u_drug_payment_payha</span>. <a href="https://app.notion.com/p/3ad318e47d5080c198d2ec8b0120dd8e">Receipt note</a></p>';
     bindPicks(root);
+  }
+
+  function renderReceiptStatus() {
+    function cutoffSql(hosp, caseNo, servicePred) {
+      return [
+        "SELECT r.id,",
+        "       r.receipt_no,",
+        "       r.status_cde,",
+        "       r.cr_dr,",
+        "       r.receipt_amt,",
+        "       r.fc_user,",
+        "       r.fc_ws,",
+        "       r.receipt_dtm,",
+        "       c.batch_date,",
+        "       c.cutoff_time",
+        "FROM fc_receipts r",
+        "LEFT JOIN fc_shroff_cut c",
+        "  ON c.hospital_cde = r.hospital_cde",
+        " AND c.fc_user = r.fc_user",
+        " AND c.fc_ws = r.fc_ws",
+        " AND c.cutoff_time = (",
+        "       SELECT MIN(c2.cutoff_time)",
+        "       FROM fc_shroff_cut c2",
+        "       WHERE c2.hospital_cde = r.hospital_cde",
+        "         AND c2.fc_user = r.fc_user",
+        "         AND c2.fc_ws = r.fc_ws",
+        "         AND c2.cutoff_time > r.receipt_dtm",
+        "     )",
+        "WHERE r.hospital_cde = '" + hosp + "'",
+        "  AND r.case_no = '" + caseNo + "'",
+        "  AND " + servicePred,
+        "ORDER BY r.receipt_dtm, c.cutoff_time;"
+      ].join("\n").replace(/>/g, "&gt;");
+    }
+    function fold(label, text) {
+      return '<details class="sql-fold"><summary>' + label + '</summary><pre class="sql">' + text + "</pre></details>";
+    }
+    var root = document.getElementById("view-receipt-status");
+    root.innerHTML =
+      '<div class="charge-read receipt-status">' +
+      "<h2>Status and debit or credit</h2>" +
+      "<p>On <span class=\"mono\">fc_receipts</span>, <span class=\"mono\">status_cde</span> and <span class=\"mono\">cr_dr</span> together say what the row is. A collected receipt and its cancellation use these three.</p>" +
+      "<table><thead><tr><th>Status</th><th>Dr/Cr</th><th>Meaning</th></tr></thead><tbody>" +
+      "<tr><td>IS</td><td>D</td><td>Issued collection. The patient paid this amount.</td></tr>" +
+      "<tr><td>IS</td><td>C</td><td>Issued cancellation. It reverses that collection, keeps the same receipt number, and is written at the cancel time.</td></tr>" +
+      "<tr><td>CC</td><td>D</td><td>Cancelled collection. The original debit stays, and its status changes from IS to CC.</td></tr>" +
+      "</tbody></table>" +
+      "<p>Debit (D) is money collected. Credit (C) is money reversed.</p>" +
+      "<h2>Cancel sample</h2>" +
+      "<p>90 and DR0000001 are sample values. The highlighted id is the same row.</p>" +
+      '<div class="receipt-pair">' +
+      "<section class=\"receipt-card\">" +
+      "<h3>1. The user pays 90</h3>" +
+      "<table><thead><tr><th>Id</th><th>Receipt</th><th>service_dtm</th><th>receipt_dtm</th><th>Status</th><th>Dr/Cr</th><th>Amount</th></tr></thead><tbody>" +
+      "<tr class=\"same\"><td>1001</td><td>DR0000001</td><td>2026-01-01 10:00:00</td><td>2026-01-01 10:05:00</td><td>IS</td><td>D</td><td>90</td></tr>" +
+      "</tbody></table></section>" +
+      "<section class=\"receipt-card\">" +
+      "<h3>2. The user cancels that receipt</h3>" +
+      "<p>Id 1001 changes from IS to CC. Id 1002 is the new cancellation.</p>" +
+      "<table><thead><tr><th>Id</th><th>Receipt</th><th>service_dtm</th><th>receipt_dtm</th><th>Status</th><th>Dr/Cr</th><th>Amount</th></tr></thead><tbody>" +
+      "<tr class=\"same\"><td>1001</td><td>DR0000001</td><td>2026-01-01 10:00:00</td><td>2026-01-01 10:05:00</td><td>CC</td><td>D</td><td>90</td></tr>" +
+      "<tr><td>1002</td><td>DR0000001</td><td>2026-01-01 10:00:00</td><td>2026-01-01 10:20:00</td><td>IS</td><td>C</td><td>90</td></tr>" +
+      "</tbody></table></section></div>" +
+      "<p>A later payment is step 1 again, on a new receipt number.</p>" +
+      "<h2>Scenario</h2>" +
+      "<h3>1. Paid only, same-day cutoff</h3>" +
+      "<section class=\"receipt-card\">" +
+      "<p>UCH SOPD9811328Y.</p>" +
+      "<p>Result, <span class=\"mono\">fc_case_services</span></p>" +
+      "<table><thead><tr><th>Id</th><th>service_dtm</th><th>Service</th><th>Pay code</th><th>Items</th><th>Charge</th><th>Receipt amt</th><th>Status</th><th>User</th><th>Updated</th></tr></thead><tbody>" +
+      "<tr><td>512208958</td><td>2026-11-16 09:08:10</td><td>SDC</td><td>EP1</td><td>2</td><td>40</td><td>40</td><td>IS</td><td>CPY615</td><td>2026-11-16 09:15:23</td></tr>" +
+      "</tbody></table>" +
+      fold("SQL — case service", "SELECT * FROM fc_case_services WHERE HOSPITAL_CDE = 'UCH' AND case_no = 'SOPD9811328Y' AND service_dtm &gt; DATE '2026-11-16' ORDER BY service_dtm;") +
+      "<p>Result, <span class=\"mono\">fc_receipts</span></p>" +
+      "<table><thead><tr><th>Id</th><th>Receipt</th><th>service_dtm</th><th>receipt_dtm</th><th>Means</th><th>Amount</th><th>Status</th><th>Dr/Cr</th><th>User</th><th>Workstation</th></tr></thead><tbody>" +
+      "<tr><td>500281677</td><td>DRQ357576T</td><td>2026-11-16 09:08:10</td><td>2026-11-16 09:15:23</td><td>OC</td><td>40</td><td>IS</td><td>D</td><td>CPY615</td><td>UCHOPAS706</td></tr>" +
+      "</tbody></table>" +
+      fold("SQL — receipts", "SELECT * FROM fc_receipts fr WHERE HOSPITAL_CDE = 'UCH' AND case_no = 'SOPD9811328Y' AND fr.service_dtm &gt; DATE '2026-11-16' ORDER BY receipt_dtm;") +
+      "<p>Result, cutoff</p>" +
+      "<table><thead><tr><th>Id</th><th>Receipt</th><th>Status</th><th>Dr/Cr</th><th>Amount</th><th>User</th><th>Workstation</th><th>receipt_dtm</th><th>batch_date</th><th>cutoff_time</th></tr></thead><tbody>" +
+      "<tr><td>500281677</td><td>DRQ357576T</td><td>IS</td><td>D</td><td>40</td><td>CPY615</td><td>UCHOPAS706</td><td>2026-11-16 09:15:23</td><td>2026-11-16</td><td>2026-11-16 21:00:16</td></tr>" +
+      "</tbody></table>" +
+      fold("SQL — cutoff for each receipt row", cutoffSql("UCH", "SOPD9811328Y", "r.service_dtm &gt; TIMESTAMP '2026-11-15 20:33:25.148'")) +
+      "</section>" +
+      "<h3>2. Cancel, same-day cutoff</h3>" +
+      "<section class=\"receipt-card\">" +
+      "<p>UCH GKBH1915152W. The highlighted rows are receipt DRQ375179Q.</p>" +
+      "<p>Result, <span class=\"mono\">fc_case_services</span></p>" +
+      "<table><thead><tr><th>Id</th><th>service_dtm</th><th>Service</th><th>Pay code</th><th>Items</th><th>Charge</th><th>Receipt amt</th><th>Status</th><th>User</th><th>Updated</th></tr></thead><tbody>" +
+      "<tr><td>512740538</td><td>2026-12-01 10:46:29</td><td>SDC</td><td>EP1</td><td>6</td><td>30</td><td>30</td><td>IS</td><td>MLS166</td><td>2026-12-01 11:23:16</td></tr>" +
+      "</tbody></table>" +
+      fold("SQL — case service", "SELECT * FROM fc_case_services WHERE HOSPITAL_CDE = 'UCH' AND case_no = 'GKBH1915152W' AND service_dtm &gt; DATE '2026-11-16' ORDER BY service_dtm;") +
+      "<p>Result, <span class=\"mono\">fc_receipts</span></p>" +
+      "<table><thead><tr><th>Id</th><th>Receipt</th><th>service_dtm</th><th>receipt_dtm</th><th>Means</th><th>Amount</th><th>Status</th><th>Dr/Cr</th><th>Remarks</th><th>User</th><th>Workstation</th></tr></thead><tbody>" +
+      "<tr class=\"same\"><td>500799466</td><td>DRQ375179Q</td><td>2026-12-01 10:46:29</td><td>2026-12-01 10:51:26</td><td>OC</td><td>50</td><td>CC</td><td>D</td><td></td><td>LTS897</td><td>UCHKIOS00054</td></tr>" +
+      "<tr class=\"same\"><td>500801048</td><td>DRQ375179Q</td><td>2026-12-01 10:46:29</td><td>2026-12-01 11:23:10</td><td>CA</td><td>50</td><td>IS</td><td>C</td><td>change MOE</td><td>MLS166</td><td>KBGOPAS002</td></tr>" +
+      "<tr><td>500801054</td><td>DRQ375286P</td><td>2026-12-01 10:46:29</td><td>2026-12-01 11:23:16</td><td>CA</td><td>30</td><td>IS</td><td>D</td><td></td><td>MLS166</td><td>KBGOPAS002</td></tr>" +
+      "</tbody></table>" +
+      fold("SQL — receipts", "SELECT * FROM fc_receipts fr WHERE HOSPITAL_CDE = 'UCH' AND case_no = 'GKBH1915152W' AND fr.service_dtm &gt; DATE '2026-11-16' ORDER BY receipt_dtm;") +
+      "<p>Result, cutoff</p>" +
+      "<table><thead><tr><th>Id</th><th>Receipt</th><th>Status</th><th>Dr/Cr</th><th>Amount</th><th>User</th><th>Workstation</th><th>receipt_dtm</th><th>batch_date</th><th>cutoff_time</th></tr></thead><tbody>" +
+      "<tr class=\"same\"><td>500799466</td><td>DRQ375179Q</td><td>CC</td><td>D</td><td>50</td><td>LTS897</td><td>UCHKIOS00054</td><td>2026-12-01 10:51:26</td><td>2026-12-01</td><td>2026-12-01 21:00:21</td></tr>" +
+      "<tr class=\"same\"><td>500801048</td><td>DRQ375179Q</td><td>IS</td><td>C</td><td>50</td><td>MLS166</td><td>KBGOPAS002</td><td>2026-12-01 11:23:10</td><td>2026-12-01</td><td>2026-12-01 21:00:22</td></tr>" +
+      "<tr><td>500801054</td><td>DRQ375286P</td><td>IS</td><td>D</td><td>30</td><td>MLS166</td><td>KBGOPAS002</td><td>2026-12-01 11:23:16</td><td>2026-12-01</td><td>2026-12-01 21:00:22</td></tr>" +
+      "</tbody></table>" +
+      fold("SQL — cutoff for each receipt row", cutoffSql("UCH", "GKBH1915152W", "r.service_dtm &gt; TIMESTAMP '2026-11-16 20:33:25.148'")) +
+      "</section>" +
+      '<p class="src"><span class="mono">fcs_p_u_cancel_receipt_132</span>. Cutoff windows come from <span class="mono">fc_shroff_cut</span>.</p>' +
+      "</div>";
   }
 
   function renderReceiptSfi() {

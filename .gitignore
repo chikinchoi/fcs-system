@@ -9,5 +9,12 @@ self-scripts/pull-server/pull-log/pull-sit.log
 self-scripts/pull-server/pull-log/pull-uat.log
 self-scripts/pull-server/pull-log/pull-prod.log
 self-scripts/pull-db-code/out_*/
+self-scripts/pull-backend-job-server/pull-dayend/out_*/
+self-scripts/pull-backend-job-server/pull-dayend/crontab.txt
+self-scripts/pull-backend-job-server/pull-dayend/manifest.json
+self-scripts/pull-backend-job-server/pull-f6/out_*/
+self-scripts/pull-backend-job-server/pull-f7/out_*/
 self-scripts/pull-db-code/pull-db-code.log
 war-png/
+self-scripts/fcs-regression-scripts/**/healthy-screens/*.png
+self-scripts/fcs-regression-scripts/runs/

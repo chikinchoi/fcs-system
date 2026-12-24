@@ -1,6 +1,6 @@
 """Copy PNG files from the SIT WebLogic exploded WAR over SFTP.
 
-Each run adds files into D:/FCS/backup_sit_server_receipt. A file already
+Each run adds files into D:/FCS/self-scripts-output/pull-server/pull-sit-receipt-png. A file already
 there with the same name and size is left in place. A same name with a
 different size is replaced by the server copy. Files the server no longer
 has are kept. The run is appended to pull.log.
@@ -22,7 +22,7 @@ import paramiko
 HERE = Path(__file__).resolve().parent
 CONFIG_PATH = HERE / "sftp-png.local.json"
 SERVERS_PATH = HERE.parent / "servers.local.json"
-OUT_ROOT = Path(r"D:\FCS\backup_sit_server_receipt")
+OUT_ROOT = Path(r"D:\FCS\self-scripts-output\pull-server\pull-sit-receipt-png")
 LOG_PATH = OUT_ROOT / "pull.log"
 APP_PARENT = (
     "/appl/pbrcbar/temp/wls1_fcs_sit/FcsCorpSit_eaptst72a_14495"
@@ -44,17 +44,25 @@ def load_config():
         raise SystemExit(f"Missing {CONFIG_PATH}")
     with CONFIG_PATH.open(encoding="utf-8") as handle:
         config = json.load(handle)
-    if config.get("password"):
+    password = config.get("password")
+    if isinstance(password, str) and password.strip():
+        config["password"] = password.strip()
         return config
     if not SERVERS_PATH.is_file():
-        raise SystemExit(f"Missing {SERVERS_PATH}")
+        host = config.get("host", "?")
+        user = config.get("username", "?")
+        raise SystemExit(f"NO PASSWORD for {user}@{host}. Login was not attempted.")
     with SERVERS_PATH.open(encoding="utf-8") as handle:
         servers = json.load(handle)
     account = servers.get(config.get("host"))
-    if not isinstance(account, dict) or not account.get("password"):
-        raise SystemExit(f"No shared login for {config.get('host')}")
+    shared = account.get("password") if isinstance(account, dict) else ""
+    shared = shared.strip() if isinstance(shared, str) else ""
+    if not isinstance(account, dict) or not shared:
+        host = config.get("host", "?")
+        user = config.get("username") or (account.get("username") if isinstance(account, dict) else "?")
+        raise SystemExit(f"NO PASSWORD for {user}@{host}. Login was not attempted.")
     config["username"] = account["username"]
-    config["password"] = account["password"]
+    config["password"] = shared
     config["port"] = int(account.get("port", config.get("port", 22)))
     return config
 
@@ -111,21 +119,29 @@ def name_list(names):
 def main():
     config = load_config()
     OUT_ROOT.mkdir(parents=True, exist_ok=True)
+    who = f"{config['username']}@{config['host']}"
 
     client = paramiko.SSHClient()
     client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     try:
-        client.connect(
-            hostname=config["host"],
-            port=int(config.get("port", 22)),
-            username=config["username"],
-            password=config["password"],
-            timeout=60,
-            banner_timeout=60,
-            auth_timeout=60,
-            allow_agent=False,
-            look_for_keys=False,
-        )
+        try:
+            log(f"login {who}")
+            client.connect(
+                hostname=config["host"],
+                port=int(config.get("port", 22)),
+                username=config["username"],
+                password=config["password"],
+                timeout=60,
+                banner_timeout=60,
+                auth_timeout=60,
+                allow_agent=False,
+                look_for_keys=False,
+            )
+        except Exception as error:
+            kind = type(error).__name__
+            log(f"LOGIN FAILED {who}. No retry. {kind}: {error}")
+            raise SystemExit(2)
+        log(f"LOGIN SUCCESS {who}")
         sftp = client.open_sftp()
         try:
             remote_dir = resolve_war(sftp, config["remote_dir"].rstrip("/"))
@@ -163,6 +179,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except SystemExit:
+        raise
     except Exception as error:
         log(f"FAILED {type(error).__name__}: {error}")
         sys.exit(1)

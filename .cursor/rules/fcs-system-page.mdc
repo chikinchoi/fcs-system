@@ -1,0 +1,14 @@
+---
+description: The fcs-system page is the local site in this workspace
+alwaysApply: true
+---
+
+# fcs-system page
+
+When the user says the fcs-system page, they mean the local site served from this workspace. Do not ask which folder or URL they mean.
+
+- Folder: `C:\Users\CCK585\Desktop\workspace\fcs-system`
+- URL: `http://127.0.0.1:8770/`
+- Process: `node regression-proxy.js` in that folder
+
+A change to that page is a change to the HTML, CSS, and scripts in this folder. Open the page at that URL to check it.

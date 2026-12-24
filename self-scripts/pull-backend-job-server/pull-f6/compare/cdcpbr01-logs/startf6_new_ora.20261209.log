@@ -1,0 +1,708 @@
+A list of DC-TRX files are ready :
+ABC
+AHN
+AJC
+ALC
+BH
+CDC
+CKC
+CMC
+CPH
+DKH
+EKS
+FYK
+GH
+HCH
+HHC
+HHH
+HKE
+KCH
+KH
+KJC
+KTC
+KTH
+KWH
+LKK
+LKM
+LTP
+MWH
+NCG
+NDH
+NLC
+NLT
+NSH
+OLM
+PCC
+PMH
+POH
+PWH
+PYN
+QEH
+QES
+QMH
+RBC
+RH
+SH
+SJH
+SKM
+SWC
+SYG
+TKO
+TMH
+TPH
+TSH
+TSN
+TSW
+TWE
+TWH
+TYH
+UCH
+WKC
+WPC
+WTH
+WTS
+WYY
+YCH
+YFC
+YFS
+YJC
+YLC
+YPC
+YSC
+No. of Hospital Codes is ready to new interface : 78
+No. of NDCTRX file : 70
+No. of New Control file : 70
+Environment File Setting.
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:01 2026
+***
+*** Run F6 for ABC in FCSORADB
+*** Start to check count file for ABC in FCSORADB .................
+*** Start to check if it is proceeded for ABC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for ABC in FCSORADB.................
+*** Start New Dispensing Drug Interface for ABC 20261209 Thu Dec 10 06:00:01 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:08 2026
+***
+*** Run F6 for AHN in FCSORADB
+*** Start to check count file for AHN in FCSORADB .................
+*** Start to check if it is proceeded for AHN in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for AHN in FCSORADB.................
+*** Start New Dispensing Drug Interface for AHN 20261209 Thu Dec 10 06:00:08 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:14 2026
+***
+*** Run F6 for AJC in FCSORADB
+*** Start to check count file for AJC in FCSORADB .................
+*** Start to check if it is proceeded for AJC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for AJC in FCSORADB.................
+*** Start New Dispensing Drug Interface for AJC 20261209 Thu Dec 10 06:00:14 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:19 2026
+***
+*** Run F6 for ALC in FCSORADB
+*** Start to check count file for ALC in FCSORADB .................
+*** Start to check if it is proceeded for ALC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for ALC in FCSORADB.................
+*** Start New Dispensing Drug Interface for ALC 20261209 Thu Dec 10 06:00:19 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:24 2026
+***
+*** Run F6 for BH in FCSORADB
+*** Start to check count file for BH in FCSORADB .................
+*** Start to check if it is proceeded for BH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for BH in FCSORADB.................
+*** Start New Dispensing Drug Interface for BH 20261209 Thu Dec 10 06:00:24 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:29 2026
+***
+*** Run F6 for CDC in FCSORADB
+*** Start to check count file for CDC in FCSORADB .................
+*** Start to check if it is proceeded for CDC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for CDC in FCSORADB.................
+*** Start New Dispensing Drug Interface for CDC 20261209 Thu Dec 10 06:00:29 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:34 2026
+***
+*** Run F6 for CKC in FCSORADB
+*** Start to check count file for CKC in FCSORADB .................
+*** Start to check if it is proceeded for CKC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for CKC in FCSORADB.................
+*** Start New Dispensing Drug Interface for CKC 20261209 Thu Dec 10 06:00:34 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:39 2026
+***
+*** Run F6 for CMC in FCSORADB
+*** Start to check count file for CMC in FCSORADB .................
+*** Start to check if it is proceeded for CMC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for CMC in FCSORADB.................
+*** Start New Dispensing Drug Interface for CMC 20261209 Thu Dec 10 06:00:40 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:45 2026
+***
+*** Run F6 for CPH in FCSORADB
+*** Start to check count file for CPH in FCSORADB .................
+*** Start to check if it is proceeded for CPH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for CPH in FCSORADB.................
+*** Start New Dispensing Drug Interface for CPH 20261209 Thu Dec 10 06:00:45 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:50 2026
+***
+*** Run F6 for DKH in FCSORADB
+*** Start to check count file for DKH in FCSORADB .................
+*** Start to check if it is proceeded for DKH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for DKH in FCSORADB.................
+*** Start New Dispensing Drug Interface for DKH 20261209 Thu Dec 10 06:00:50 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:00:56 2026
+***
+*** Run F6 for EKS in FCSORADB
+*** Start to check count file for EKS in FCSORADB .................
+*** Start to check if it is proceeded for EKS in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for EKS in FCSORADB.................
+*** Start New Dispensing Drug Interface for EKS 20261209 Thu Dec 10 06:00:56 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:01 2026
+***
+*** Run F6 for FYK in FCSORADB
+*** Start to check count file for FYK in FCSORADB .................
+*** Start to check if it is proceeded for FYK in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for FYK in FCSORADB.................
+*** Start New Dispensing Drug Interface for FYK 20261209 Thu Dec 10 06:01:01 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:06 2026
+***
+*** Run F6 for GH in FCSORADB
+*** Start to check count file for GH in FCSORADB .................
+*** Start to check if it is proceeded for GH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for GH in FCSORADB.................
+*** Start New Dispensing Drug Interface for GH 20261209 Thu Dec 10 06:01:06 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:11 2026
+***
+*** Run F6 for HCH in FCSORADB
+*** Start to check count file for HCH in FCSORADB .................
+*** Start to check if it is proceeded for HCH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for HCH in FCSORADB.................
+*** Start New Dispensing Drug Interface for HCH 20261209 Thu Dec 10 06:01:11 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:16 2026
+***
+*** Run F6 for HHC in FCSORADB
+*** Start to check count file for HHC in FCSORADB .................
+*** Start to check if it is proceeded for HHC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for HHC in FCSORADB.................
+*** Start New Dispensing Drug Interface for HHC 20261209 Thu Dec 10 06:01:16 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:22 2026
+***
+*** Run F6 for HHH in FCSORADB
+*** Start to check count file for HHH in FCSORADB .................
+*** Start to check if it is proceeded for HHH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for HHH in FCSORADB.................
+*** Start New Dispensing Drug Interface for HHH 20261209 Thu Dec 10 06:01:22 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:27 2026
+***
+*** Run F6 for HKE in FCSORADB
+*** Start to check count file for HKE in FCSORADB .................
+*** Start to check if it is proceeded for HKE in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for HKE in FCSORADB.................
+*** Start New Dispensing Drug Interface for HKE 20261209 Thu Dec 10 06:01:27 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:32 2026
+***
+*** Run F6 for KCH in FCSORADB
+*** Start to check count file for KCH in FCSORADB .................
+*** Start to check if it is proceeded for KCH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for KCH in FCSORADB.................
+*** Start New Dispensing Drug Interface for KCH 20261209 Thu Dec 10 06:01:32 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:37 2026
+***
+*** Run F6 for KH in FCSORADB
+*** Start to check count file for KH in FCSORADB .................
+*** Start to check if it is proceeded for KH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for KH in FCSORADB.................
+*** Start New Dispensing Drug Interface for KH 20261209 Thu Dec 10 06:01:37 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:42 2026
+***
+*** Run F6 for KJC in FCSORADB
+*** Start to check count file for KJC in FCSORADB .................
+*** Start to check if it is proceeded for KJC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for KJC in FCSORADB.................
+*** Start New Dispensing Drug Interface for KJC 20261209 Thu Dec 10 06:01:42 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:48 2026
+***
+*** Run F6 for KTC in FCSORADB
+*** Start to check count file for KTC in FCSORADB .................
+*** Start to check if it is proceeded for KTC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for KTC in FCSORADB.................
+*** Start New Dispensing Drug Interface for KTC 20261209 Thu Dec 10 06:01:48 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:53 2026
+***
+*** Run F6 for KTH in FCSORADB
+*** Start to check count file for KTH in FCSORADB .................
+*** Start to check if it is proceeded for KTH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for KTH in FCSORADB.................
+*** Start New Dispensing Drug Interface for KTH 20261209 Thu Dec 10 06:01:53 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:01:58 2026
+***
+*** Run F6 for KWH in FCSORADB
+*** Start to check count file for KWH in FCSORADB .................
+*** Start to check if it is proceeded for KWH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for KWH in FCSORADB.................
+*** Start New Dispensing Drug Interface for KWH 20261209 Thu Dec 10 06:01:58 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:04 2026
+***
+*** Run F6 for LKK in FCSORADB
+*** Start to check count file for LKK in FCSORADB .................
+*** Start to check if it is proceeded for LKK in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for LKK in FCSORADB.................
+*** Start New Dispensing Drug Interface for LKK 20261209 Thu Dec 10 06:02:04 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:09 2026
+***
+*** Run F6 for LKM in FCSORADB
+*** Start to check count file for LKM in FCSORADB .................
+*** Start to check if it is proceeded for LKM in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for LKM in FCSORADB.................
+*** Start New Dispensing Drug Interface for LKM 20261209 Thu Dec 10 06:02:09 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:14 2026
+***
+*** Run F6 for LTP in FCSORADB
+*** Start to check count file for LTP in FCSORADB .................
+*** Start to check if it is proceeded for LTP in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for LTP in FCSORADB.................
+*** Start New Dispensing Drug Interface for LTP 20261209 Thu Dec 10 06:02:14 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:19 2026
+***
+*** Run F6 for MWH in FCSORADB
+*** Start to check count file for MWH in FCSORADB .................
+*** Start to check if it is proceeded for MWH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for MWH in FCSORADB.................
+*** Start New Dispensing Drug Interface for MWH 20261209 Thu Dec 10 06:02:19 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:25 2026
+***
+*** Run F6 for NCG in FCSORADB
+*** Start to check count file for NCG in FCSORADB .................
+*** Start to check if it is proceeded for NCG in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for NCG in FCSORADB.................
+*** Start New Dispensing Drug Interface for NCG 20261209 Thu Dec 10 06:02:25 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:30 2026
+***
+*** Run F6 for NDH in FCSORADB
+*** Start to check count file for NDH in FCSORADB .................
+*** Start to check if it is proceeded for NDH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for NDH in FCSORADB.................
+*** Start New Dispensing Drug Interface for NDH 20261209 Thu Dec 10 06:02:30 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:35 2026
+***
+*** Run F6 for NLC in FCSORADB
+*** Start to check count file for NLC in FCSORADB .................
+*** Start to check if it is proceeded for NLC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for NLC in FCSORADB.................
+*** Start New Dispensing Drug Interface for NLC 20261209 Thu Dec 10 06:02:35 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:40 2026
+***
+*** Run F6 for NLT in FCSORADB
+*** Start to check count file for NLT in FCSORADB .................
+*** Start to check if it is proceeded for NLT in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for NLT in FCSORADB.................
+*** Start New Dispensing Drug Interface for NLT 20261209 Thu Dec 10 06:02:40 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:46 2026
+***
+*** Run F6 for NSH in FCSORADB
+*** Start to check count file for NSH in FCSORADB .................
+*** Start to check if it is proceeded for NSH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for NSH in FCSORADB.................
+*** Start New Dispensing Drug Interface for NSH 20261209 Thu Dec 10 06:02:46 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:51 2026
+***
+*** Run F6 for OLM in FCSORADB
+*** Start to check count file for OLM in FCSORADB .................
+*** Start to check if it is proceeded for OLM in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for OLM in FCSORADB.................
+*** Start New Dispensing Drug Interface for OLM 20261209 Thu Dec 10 06:02:51 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:02:56 2026
+***
+*** Run F6 for PCC in FCSORADB
+*** Start to check count file for PCC in FCSORADB .................
+*** Start to check if it is proceeded for PCC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for PCC in FCSORADB.................
+*** Start New Dispensing Drug Interface for PCC 20261209 Thu Dec 10 06:02:56 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:02 2026
+***
+*** Run F6 for PMH in FCSORADB
+*** Start to check count file for PMH in FCSORADB .................
+*** Start to check if it is proceeded for PMH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for PMH in FCSORADB.................
+*** Start New Dispensing Drug Interface for PMH 20261209 Thu Dec 10 06:03:02 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:08 2026
+***
+*** Run F6 for POH in FCSORADB
+*** Start to check count file for POH in FCSORADB .................
+*** Start to check if it is proceeded for POH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for POH in FCSORADB.................
+*** Start New Dispensing Drug Interface for POH 20261209 Thu Dec 10 06:03:08 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:14 2026
+***
+*** Run F6 for PWH in FCSORADB
+*** Start to check count file for PWH in FCSORADB .................
+*** Start to check if it is proceeded for PWH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for PWH in FCSORADB.................
+*** Start New Dispensing Drug Interface for PWH 20261209 Thu Dec 10 06:03:14 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:21 2026
+***
+*** Run F6 for PYN in FCSORADB
+*** Start to check count file for PYN in FCSORADB .................
+*** Start to check if it is proceeded for PYN in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for PYN in FCSORADB.................
+*** Start New Dispensing Drug Interface for PYN 20261209 Thu Dec 10 06:03:21 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:27 2026
+***
+*** Run F6 for QEH in FCSORADB
+*** Start to check count file for QEH in FCSORADB .................
+*** Start to check if it is proceeded for QEH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for QEH in FCSORADB.................
+*** Start New Dispensing Drug Interface for QEH 20261209 Thu Dec 10 06:03:27 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:33 2026
+***
+*** Run F6 for QES in FCSORADB
+*** Start to check count file for QES in FCSORADB .................
+*** Start to check if it is proceeded for QES in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for QES in FCSORADB.................
+*** Start New Dispensing Drug Interface for QES 20261209 Thu Dec 10 06:03:33 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:38 2026
+***
+*** Run F6 for QMH in FCSORADB
+*** Start to check count file for QMH in FCSORADB .................
+*** Start to check if it is proceeded for QMH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for QMH in FCSORADB.................
+*** Start New Dispensing Drug Interface for QMH 20261209 Thu Dec 10 06:03:38 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:43 2026
+***
+*** Run F6 for RBC in FCSORADB
+*** Start to check count file for RBC in FCSORADB .................
+*** Start to check if it is proceeded for RBC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for RBC in FCSORADB.................
+*** Start New Dispensing Drug Interface for RBC 20261209 Thu Dec 10 06:03:43 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:48 2026
+***
+*** Run F6 for RH in FCSORADB
+*** Start to check count file for RH in FCSORADB .................
+*** Start to check if it is proceeded for RH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for RH in FCSORADB.................
+*** Start New Dispensing Drug Interface for RH 20261209 Thu Dec 10 06:03:49 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:54 2026
+***
+*** Run F6 for SH in FCSORADB
+*** Start to check count file for SH in FCSORADB .................
+*** Start to check if it is proceeded for SH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for SH in FCSORADB.................
+*** Start New Dispensing Drug Interface for SH 20261209 Thu Dec 10 06:03:54 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:03:59 2026
+***
+*** Run F6 for SJH in FCSORADB
+*** Start to check count file for SJH in FCSORADB .................
+*** Start to check if it is proceeded for SJH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for SJH in FCSORADB.................
+*** Start New Dispensing Drug Interface for SJH 20261209 Thu Dec 10 06:03:59 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:04 2026
+***
+*** Run F6 for SKM in FCSORADB
+*** Start to check count file for SKM in FCSORADB .................
+*** Start to check if it is proceeded for SKM in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for SKM in FCSORADB.................
+*** Start New Dispensing Drug Interface for SKM 20261209 Thu Dec 10 06:04:04 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:10 2026
+***
+*** Run F6 for SWC in FCSORADB
+*** Start to check count file for SWC in FCSORADB .................
+*** Start to check if it is proceeded for SWC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for SWC in FCSORADB.................
+*** Start New Dispensing Drug Interface for SWC 20261209 Thu Dec 10 06:04:10 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:15 2026
+***
+*** Run F6 for SYG in FCSORADB
+*** Start to check count file for SYG in FCSORADB .................
+*** Start to check if it is proceeded for SYG in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for SYG in FCSORADB.................
+*** Start New Dispensing Drug Interface for SYG 20261209 Thu Dec 10 06:04:15 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:20 2026
+***
+*** Run F6 for TKO in FCSORADB
+*** Start to check count file for TKO in FCSORADB .................
+*** Start to check if it is proceeded for TKO in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for TKO in FCSORADB.................
+*** Start New Dispensing Drug Interface for TKO 20261209 Thu Dec 10 06:04:20 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:25 2026
+***
+*** Run F6 for TMH in FCSORADB
+*** Start to check count file for TMH in FCSORADB .................
+*** Start to check if it is proceeded for TMH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for TMH in FCSORADB.................
+*** Start New Dispensing Drug Interface for TMH 20261209 Thu Dec 10 06:04:25 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:32 2026
+***
+*** Run F6 for TPH in FCSORADB
+*** Start to check count file for TPH in FCSORADB .................
+*** Start to check if it is proceeded for TPH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for TPH in FCSORADB.................
+*** Start New Dispensing Drug Interface for TPH 20261209 Thu Dec 10 06:04:32 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:37 2026
+***
+*** Run F6 for TSH in FCSORADB
+*** Start to check count file for TSH in FCSORADB .................
+*** Start to check if it is proceeded for TSH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for TSH in FCSORADB.................
+*** Start New Dispensing Drug Interface for TSH 20261209 Thu Dec 10 06:04:37 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:43 2026
+***
+*** Run F6 for TSN in FCSORADB
+*** Start to check count file for TSN in FCSORADB .................
+*** Start to check if it is proceeded for TSN in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for TSN in FCSORADB.................
+*** Start New Dispensing Drug Interface for TSN 20261209 Thu Dec 10 06:04:43 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:48 2026
+***
+*** Run F6 for TSW in FCSORADB
+*** Start to check count file for TSW in FCSORADB .................
+*** Start to check if it is proceeded for TSW in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for TSW in FCSORADB.................
+*** Start New Dispensing Drug Interface for TSW 20261209 Thu Dec 10 06:04:48 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:53 2026
+***
+*** Run F6 for TWE in FCSORADB
+*** Start to check count file for TWE in FCSORADB .................
+*** Start to check if it is proceeded for TWE in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for TWE in FCSORADB.................
+*** Start New Dispensing Drug Interface for TWE 20261209 Thu Dec 10 06:04:53 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:04:58 2026
+***
+*** Run F6 for TWH in FCSORADB
+*** Start to check count file for TWH in FCSORADB .................
+*** Start to check if it is proceeded for TWH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for TWH in FCSORADB.................
+*** Start New Dispensing Drug Interface for TWH 20261209 Thu Dec 10 06:04:58 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:04 2026
+***
+*** Run F6 for TYH in FCSORADB
+*** Start to check count file for TYH in FCSORADB .................
+*** Start to check if it is proceeded for TYH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for TYH in FCSORADB.................
+*** Start New Dispensing Drug Interface for TYH 20261209 Thu Dec 10 06:05:04 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:09 2026
+***
+*** Run F6 for UCH in FCSORADB
+*** Start to check count file for UCH in FCSORADB .................
+*** Start to check if it is proceeded for UCH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for UCH in FCSORADB.................
+*** Start New Dispensing Drug Interface for UCH 20261209 Thu Dec 10 06:05:09 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:16 2026
+***
+*** Run F6 for WKC in FCSORADB
+*** Start to check count file for WKC in FCSORADB .................
+*** Start to check if it is proceeded for WKC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for WKC in FCSORADB.................
+*** Start New Dispensing Drug Interface for WKC 20261209 Thu Dec 10 06:05:16 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:21 2026
+***
+*** Run F6 for WPC in FCSORADB
+*** Start to check count file for WPC in FCSORADB .................
+*** Start to check if it is proceeded for WPC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for WPC in FCSORADB.................
+*** Start New Dispensing Drug Interface for WPC 20261209 Thu Dec 10 06:05:21 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:26 2026
+***
+*** Run F6 for WTH in FCSORADB
+*** Start to check count file for WTH in FCSORADB .................
+*** Start to check if it is proceeded for WTH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for WTH in FCSORADB.................
+*** Start New Dispensing Drug Interface for WTH 20261209 Thu Dec 10 06:05:26 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:31 2026
+***
+*** Run F6 for WTS in FCSORADB
+*** Start to check count file for WTS in FCSORADB .................
+*** Start to check if it is proceeded for WTS in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for WTS in FCSORADB.................
+*** Start New Dispensing Drug Interface for WTS 20261209 Thu Dec 10 06:05:31 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:37 2026
+***
+*** Run F6 for WYY in FCSORADB
+*** Start to check count file for WYY in FCSORADB .................
+*** Start to check if it is proceeded for WYY in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for WYY in FCSORADB.................
+*** Start New Dispensing Drug Interface for WYY 20261209 Thu Dec 10 06:05:37 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:42 2026
+***
+*** Run F6 for YCH in FCSORADB
+*** Start to check count file for YCH in FCSORADB .................
+*** Start to check if it is proceeded for YCH in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for YCH in FCSORADB.................
+*** Start New Dispensing Drug Interface for YCH 20261209 Thu Dec 10 06:05:42 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:47 2026
+***
+*** Run F6 for YFC in FCSORADB
+*** Start to check count file for YFC in FCSORADB .................
+*** Start to check if it is proceeded for YFC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for YFC in FCSORADB.................
+*** Start New Dispensing Drug Interface for YFC 20261209 Thu Dec 10 06:05:47 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:52 2026
+***
+*** Run F6 for YFS in FCSORADB
+*** Start to check count file for YFS in FCSORADB .................
+*** Start to check if it is proceeded for YFS in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for YFS in FCSORADB.................
+*** Start New Dispensing Drug Interface for YFS 20261209 Thu Dec 10 06:05:52 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:05:58 2026
+***
+*** Run F6 for YJC in FCSORADB
+*** Start to check count file for YJC in FCSORADB .................
+*** Start to check if it is proceeded for YJC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for YJC in FCSORADB.................
+*** Start New Dispensing Drug Interface for YJC 20261209 Thu Dec 10 06:05:58 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:06:03 2026
+***
+*** Run F6 for YLC in FCSORADB
+*** Start to check count file for YLC in FCSORADB .................
+*** Start to check if it is proceeded for YLC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for YLC in FCSORADB.................
+*** Start New Dispensing Drug Interface for YLC 20261209 Thu Dec 10 06:06:03 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:06:08 2026
+***
+*** Run F6 for YPC in FCSORADB
+*** Start to check count file for YPC in FCSORADB .................
+*** Start to check if it is proceeded for YPC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for YPC in FCSORADB.................
+*** Start New Dispensing Drug Interface for YPC 20261209 Thu Dec 10 06:06:08 2026
+***
+***
+*** New Dispensing Drug Interface started at Thu Dec 10 06:06:14 2026
+***
+*** Run F6 for YSC in FCSORADB
+*** Start to check count file for YSC in FCSORADB .................
+*** Start to check if it is proceeded for YSC in FCSORADB .................
+*** Start to do New Dispensing Drug Interface for YSC in FCSORADB.................
+*** Start New Dispensing Drug Interface for YSC 20261209 Thu Dec 10 06:06:14 2026
+Hosp 78 File 70 Rec 70
+Thu Dec 10 06:06:19 2026
+*** TIMEOUT ! Stop New Drug Dispensing Interface.
